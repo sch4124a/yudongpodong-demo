@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <title>유동포동 · 직원용 차환 상담 연습</title>
 <style id="demoStyle">
 *{box-sizing:border-box}
@@ -89,6 +89,13 @@ footer{border-top:1px solid var(--line);padding:16px 0 30px;margin-top:22px}
 #versionReload:hover{filter:brightness(.9)}
 #versionOpen{border-radius:24px}
 #versionOpen::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+
+#budgetDrill{margin-bottom:20px}
+#budgetDrill .drill-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#budgetDrill label{display:block;margin-top:8px}
+#budgetDrill .drill-status{margin-top:8px;font-weight:650}
+#budgetDrill .drill-help{margin-top:8px;font-size:14px}
+#budgetDrill .drill-math{line-height:1.6;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -105,16 +112,26 @@ footer{border-top:1px solid var(--line);padding:16px 0 30px;margin-top:22px}
 <main>
 <div class="row top"><div><h1>차환 상담 비교표</h1><p class="muted">공식 서비스가 아닙니다. 실제 고객 정보는 입력하지 마세요.</p></div>
 <div class="split"><button id="reset">사례 초기화</button><button class="primary" id="print"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg>고객용 요약 인쇄</button></div></div>
+<section id="budgetDrill" class="box" data-role="staff" aria-labelledby="drillTitle">
+<h2 id="drillTitle">시연 사례: “2억 원 준비했습니다”</h2>
+<p class="muted">상담 ID: DEMO-200M · 가상 상담 연습 · 공식 금액이나 승인이 아닙니다.</p>
+<p class="drill-help">기존 상담안: 상환 원금 2억 원 + 기존 이자 1,500만 원 + 선납금 800만 원 + 기타 100만 원.</p>
+<p class="drill-help">고객의 답을 받은 뒤 원금과 비용을 확인하세요. 총예산이라면 기존 상담안은 다시 확인해야 합니다.</p>
+<div class="drill-actions"><button type="button" id="drillConfirm" disabled>시연 결과 재확인</button>
+<a href="./customer.html#budgetDrill" target="_blank" rel="noopener">고객 화면 열기 ↗</a></div>
+<div aria-live="polite"><p class="drill-status" id="drillStatus">고객 답변 대기</p><p class="drill-math" id="drillMath"></p></div>
+<p class="drill-help" id="drillConnection">같은 브라우저의 두 탭에서만 연결됩니다. 이 가상 시연은 위 계산기와 별개이며 실제 데이터는 저장하거나 서버에 보내지 않습니다.</p>
+</section>
 <div class="grid">
 <aside class="stack">
 <section>
 <div class="case"><label for="company">가상 기업 선택</label><select id="company"><option value="0">해솔제작소</option><option value="1">나루가공</option></select><div class="row"><span>이번 만기 원금</span><strong>10억 원</strong></div></div>
 <h2><i>01</i>상환 조건 설정</h2>
 <div class="pair">
-<label>기준안 상환액 (만 원)<input id="a" type="number" min="0" max="100000" step="1" required></label>
-<label>비교안 상환액 (만 원)<input id="b" type="number" min="0" max="100000" step="1" required></label>
+<label>기준안 상환액 (원)<input id="a" type="number" min="0" max="1000000000" step="1" required></label>
+<label>비교안 상환액 (원)<input id="b" type="number" min="0" max="1000000000" step="1" required></label>
 </div>
-<input type="range" id="slide" aria-label="비교안 상환액, 만 원" min="0" max="100000" step="1">
+<input type="range" id="slide" aria-label="비교안 상환액 슬라이더, 만 원" min="0" max="100000" step="1">
 <div class="row muted"><span>0원</span><span id="pct" class="pill"></span><span>10억 원</span></div>
 <div class="actions"><button id="minus">−100만 원</button><button id="plus">+100만 원</button><button id="all">전액 상환</button></div>
 <div class="pair">
@@ -126,22 +143,22 @@ footer{border-top:1px solid var(--line);padding:16px 0 30px;margin-top:22px}
 </section>
 <section class="review"><div class="row"><h2>상담 전 확인</h2><span class="pill" id="count"></span></div>
 <div id="checks">
-<label><input type="checkbox">만기일과 상환 가능 자금</label>
-<label><input type="checkbox">실제 적용 금리와 이자 지급일</label>
-<label><input type="checkbox">후순위 인수액과 수수료</label>
-<label><input type="checkbox">다음 차환 가능 여부와 조건</label>
-<label><input type="checkbox">보험 보장 범위와 실부담 견적</label>
-</div></section>
+<label><input type="checkbox" data-dep="a b">만기일과 상환 가능 자금</label>
+<label><input type="checkbox" data-dep="a b r s years">실제 적용 금리와 이자 지급일</label>
+<label><input type="checkbox" data-dep="a b years">후순위 인수액과 수수료</label>
+<label><input type="checkbox" data-dep="b s years next">다음 차환 가능 여부와 조건</label>
+<label><input type="checkbox" data-dep="b s ins cost">보험 보장 범위와 실부담 견적</label>
+</div><p class="hint">입력 조건을 바꾸면 관련 확인 표시만 해제됩니다. 비활성 항목은 필요한 조건을 먼저 입력하세요.</p></section>
 </aside>
 <div class="stack">
 <section>
 <div class="row"><h2><i>02</i>두 안의 첫해 부담</h2><span class="pill">비교안 중심</span></div>
-<div class="metrics" aria-live="polite"><div><small>차환 희망액</small><strong id="balance"></strong></div><div><small>분기 이자</small><strong id="quarter"></strong></div><div><small>첫해 이자 차이</small><strong id="diff"></strong></div></div>
+<div class="metrics" aria-live="polite"><div><small>차환 희망액</small><strong id="balance"></strong></div><div><small>분기 평균 이자</small><strong id="quarter"></strong></div><div><small>첫해 이자 차이</small><strong id="diff"></strong></div></div>
 <div class="row muted"><span class="dot" id="paid"></span><span class="dot other" id="left"></span></div>
 <div class="track"><div id="portion"></div></div>
 <table id="comparison"><thead><tr><th>구분</th><th>기준안</th><th>비교안</th><th>차이</th></tr></thead><tbody id="rows"></tbody></table>
 <p id="why" class="note"></p>
-<p class="hint">첫해 잔액과 금리가 동일하게 유지된다고 가정합니다. 분기 이자는 연 이자의 ¼로 각 금액을 원 단위 반올림합니다. 후순위 인수액과 수수료는 별도입니다.</p>
+<p class="hint">첫해 잔액과 금리가 동일하게 유지된다고 가정합니다. 분기 평균 이자는 연 이자의 ¼입니다. 만기 분기의 이자는 누적 분기 이자를 원 단위 반올림해 연간 합계를 맞춥니다. 후순위 인수액과 수수료는 별도입니다.</p>
 </section>
 <div class="half">
 <section><h2><i>03</i>다음 만기와 재차환</h2>
@@ -166,6 +183,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 30px;margin-top:22px}
 <footer>사전 연습 전용 · 대회 제출 금지　|　입력값은 서버로 전송하거나 따로 저장하지 않습니다. 사례 변경 시 입력값과 확인 표시가 초기화됩니다.</footer>
 </main>
 <article id="paper"></article>
+<script src="./demo-review-v1.js" data-demo-shared></script>
 <script id="demoScript">
 'use strict';
 // 화면을 채우기 전에 이 페이지의 원본만 비교한다. 입력값은 저장하거나 보내지 않는다.
@@ -175,7 +193,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 30px;margin-top:22px}
   const open=document.getElementById('versionOpen');
   const later=document.getElementById('versionLater');
   const reload=document.getElementById('versionReload');
-  const signature=doc=>Array.from(doc.querySelectorAll('title,style#demoStyle,body>header,body>main,body>footer,script#demoScript'),el=>el.outerHTML).join('\n');
+  const signature=doc=>Array.from(doc.querySelectorAll('title,style#demoStyle,body>header,body>main,body>footer,script[data-demo-shared],script#demoScript'),el=>el.outerHTML).join('\n');
   const original=signature(document);
   const page=new URL(location.origin+location.pathname);
   let busy=false,lastSource='';
@@ -219,40 +237,57 @@ const put=(id,t)=>by(id).textContent=t;
 const get=id=>by(id).value!==''&&by(id).validity.valid?Number(by(id).value):null;
 const money=x=>x==null?'미정':x===0?'0원':[(x>=1e8?Math.floor(x/1e8)+'억':''),(x%1e8>=1e4?Math.floor(x%1e8/1e4).toLocaleString('ko-KR')+'만':''),x%1e4?(x%1e4).toLocaleString('ko-KR'):''].filter(Boolean).join(' ')+' 원';
 const delta=(a,b)=>a==null||b==null?'미정':a===b?'동일':money(Math.abs(b-a))+(b>a?' 증가':' 감소');
-const interest=(p,r)=>p===0?0:p==null||r==null?null:Math.round(p*Math.round(r*100)/10000);
+const {interest, quarter, principal, averageQuarter, mountBudgetDrill}=DemoReview;
 const figures=(id,arr)=>by(id).innerHTML=arr.map(([k,v])=>'<div class="row"><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
 const checks=document.querySelectorAll('#checks input');
+const seen=new WeakMap();
+function invalidateChecks(){
+ for(const check of checks){
+   const signature=JSON.stringify(check.dataset.dep.split(' ').map(get));
+   if(seen.has(check)&&seen.get(check)!==signature)check.checked=false;
+   seen.set(check,signature);
+ }
+ const a=get('a'),b=get('b');
+ checks[0].disabled=a==null||b==null;
+ checks[1].disabled=checks[0].disabled||(a<1e9&&get('r')==null)||(b<1e9&&get('s')==null);
+ checks[2].disabled=checks[0].disabled;
+ checks[3].disabled=b==null||b===1e9||get('s')==null||get('next')==null;
+ checks[4].disabled=b==null||b===1e9||get('s')==null||get('ins')==null||get('cost')==null;
+ for(const check of checks)if(check.disabled)check.checked=false;
+ progress();
+}
 function progress(){put('count',[...checks].filter(c=>c.checked).length+' / '+checks.length)}
 function refresh(){
- const a=get('a'),b=get('b'),A=a==null?null:(100000-a)*10000,B=b==null?null:(100000-b)*10000;
+ const a=get('a'),b=get('b'),A=a==null?null:1e9-a,B=b==null?null:1e9-b;
  by('r').disabled=A===0;by('s').disabled=B===0;
  const r=get('r'),s=get('s'),ia=interest(A,r),ib=interest(B,s),mid=interest(B,r);
- const q=x=>x==null?null:Math.round(x/4);
- by('slide').value=b??0;
- put('pct',b==null?'상환액 확인':'비교안 '+Number((b/1000).toFixed(3))+'% 상환');
- by('minus').disabled=b==null||b<100;by('plus').disabled=b==null||b>99900;
+ const q=averageQuarter;
+ by('slide').value=Math.round((b??0)/10000);
+ put('pct',b==null?'상환액 확인':'비교안 '+Number((b/1e7).toFixed(7))+'% 상환');
+ by('minus').disabled=b==null||b<1e6;by('plus').disabled=b==null||b>999e6;
  by('same').disabled=!A||!B||r==null;by('clear').disabled=!B;by('example').disabled=!A||!B;
  put('balance',B===0?'전액 상환':money(B));put('quarter',money(q(ib)));put('diff',delta(ia,ib));
- put('paid','상환 '+money(b==null?null:b*10000));put('left','차환 '+money(B));
- by('portion').style.width=(b??0)/1000+'%';
+ put('paid','상환 '+money(b));put('left','차환 '+money(B));
+ by('portion').style.width=(b??0)/1e7+'%';
  const rate=(x,p)=>!p?'—':x==null?'미정':x.toFixed(2)+'%';
  const row=(label,x,y)=>'<tr><td>'+label+'</td><td>'+money(x)+'</td><td>'+money(y)+'</td><td>'+delta(x,y)+'</td></tr>';
- by('rows').innerHTML=row('상환 원금',a==null?null:a*10000,b==null?null:b*10000)+row('차환 희망액',A,B)
+ by('rows').innerHTML=row('상환 원금',a,b)+row('차환 희망액',A,B)
  +'<tr><td>가상 연금리</td><td>'+rate(r,A)+'</td><td>'+rate(s,B)+'</td><td>'+(!A||!B||r==null||s==null?'—':s===r?'동일':Math.abs(s-r).toFixed(2)+'%p '+(s>r?'상승':'하락'))+'</td></tr>'
- +row('분기 이자',q(ia),q(ib))+row('첫해 이자',ia,ib);
- put('why',a==null||b==null?'상환액은 0~100,000만 원 범위에서 정수로 입력하세요.':ia==null||ib==null?'금리가 미정입니다. 차환할 안의 금리를 각각 입력하면 이자를 비교합니다.':A===0&&B?'기준안은 전액 상환입니다. 비교안 첫해 이자는 '+money(ib)+'입니다.':'기준 금리에서 원금 변경 효과는 '+delta(ia,mid)+'입니다. '+(B===0?'비교안은 전액 상환으로 종료됩니다.':'비교안 잔액에서 금리 변경 효과는 '+delta(mid,ib)+'입니다.'));
- const n=get('next'),years=get('years'),pay=n==null||!B?null:Math.round(B*Math.round(n*100)/10000),rem=pay==null?null:B-pay;
+ +row('분기 평균 이자',q(ia),q(ib))+row('첫해 이자',ia,ib);
+ put('why',a==null||b==null?'상환액은 0~10억 원 범위에서 원 단위 정수로 입력하세요.':ia==null||ib==null?'금리가 미정입니다. 차환할 안의 금리를 각각 입력하면 이자를 비교합니다.':A===0&&B?'기준안은 전액 상환입니다. 비교안 첫해 이자는 '+money(ib)+'입니다.':'기준 금리에서 원금 변경 효과는 '+delta(ia,mid)+'입니다. '+(B===0?'비교안은 전액 상환으로 종료됩니다.':'비교안 잔액에서 금리 변경 효과는 '+delta(mid,ib)+'입니다.'));
+ const n=get('next'),years=get('years'),pay=!B?null:principal(B,n),rem=pay==null?null:B-pay;
  const message=B===0?'전액 상환으로 차환을 종료합니다.':'비교안 상환액을 확인하세요.';
  by('future').hidden=by('insurance').hidden=!B;
  figures('futureRows',[[years+'년 후 상환 원금',money(pay)],['재차환 희망액',money(rem)],['이번 차환 기간 이자',money(ib==null?null:ib*years)]]);
- put('end',!B?message:pay==null||ib==null?'금리와 다음 상환율을 입력하면 만기 분기 납부액을 계산합니다.':'마지막 분기 이자와 상환 원금을 더하면 '+money(pay+q(ib))+'입니다.'+(rem===0?' 이후 잔액은 없습니다.':''));
+ put('end',!B?message:pay==null||ib==null?'금리와 다음 상환율을 입력하면 만기 분기 납부액을 계산합니다.':'마지막 분기 이자와 상환 원금을 더하면 '+money(pay+quarter(ib,3))+'입니다.'+(rem===0?' 이후 잔액은 없습니다.':''));
  const ins=interest(B,get('ins')),fee=get('cost'),total=ins==null||fee==null?null:ins+fee*10000;
  figures('insRows',[['미가입 이자',money(ib)],['가입 이자와 보험료',money(total)],['금리 동일 시 추가 부담',money(fee==null?null:fee*10000)]]);
  put('result',!B?message:ib==null||ins==null?'비교안 금리와 가입 시 금리를 입력하세요.':(total==null?'보험료 미정. ':'가입 시 첫해 부담은 '+delta(ib,total)+'입니다. ')+(ib<ins?'가입 가정 이자가 더 높습니다.':'손익분기 보험료는 '+money(ib-ins)+'입니다.'));
  by('print').disabled=a==null||b==null;
+ invalidateChecks();
 }
 function reset(){
- const values=by('company').value==='0'?[19900,20000,'6.00','6.00',2,20,'5.80',140]:[20000,30000,'6.00','6.00',2,25,'6.00',140];
+ const values=by('company').value==='0'?[199e6,200e6,'6.00','6.00',2,20,'5.80',140]:[200e6,300e6,'6.00','6.00',2,25,'6.00',140];
  ['a','b','r','s','years','next','ins','cost'].forEach((id,i)=>by(id).value=values[i]);
  checks.forEach(c=>c.checked=false);progress();refresh();
 }
@@ -274,22 +309,23 @@ function paper(){
  add('p',by('insRows').innerText.replaceAll('\n','  '));add('p',by('result').textContent);
  }
  add('h2','확인할 사항');
- add('p','잔액과 금리가 일정하고 분기마다 연 이자의 ¼을 낸다고 가정했습니다. 후순위 인수액과 수수료는 포함하지 않았습니다.');
+ add('p','잔액과 금리가 일정하다고 가정했습니다. 분기별 이자는 원 단위로 조정해 연간 합계를 맞춥니다. 후순위 인수액과 수수료는 포함하지 않았습니다.');
  add('p','금액과 금리는 가상 예시입니다. 실제 만기일, 재차환 가능 여부, 금리와 보험 조건은 담당자에게 확인하세요.');
 }
 by('company').onchange=by('reset').onclick=reset;
 document.querySelector('main').addEventListener('input',e=>{
  if(e.target.type==='checkbox'){progress();return}
- if(e.target.id==='slide')by('b').value=e.target.value;
+ if(e.target.id==='slide')by('b').value=Number(e.target.value)*10000;
  if(e.target.id!=='company')refresh();
 });
 for(const [id,fn] of Object.entries({
- minus:()=>by('b').value=get('b')-100,plus:()=>by('b').value=get('b')+100,all:()=>by('b').value=100000,
+ minus:()=>by('b').value=get('b')-1e6,plus:()=>by('b').value=get('b')+1e6,all:()=>by('b').value=1e9,
  same:()=>by('s').value=get('r'),clear:()=>by('s').value='',example:()=>{by('r').value='6.00';by('s').value='5.90'}
 }))by(id).onclick=()=>{fn();refresh()};
 by('print').onclick=()=>{paper();window.print()};
 window.onbeforeprint=paper;
 reset();
+mountBudgetDrill();
 </script>
 </body>
 </html>
