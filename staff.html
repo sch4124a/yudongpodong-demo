@@ -96,6 +96,12 @@ footer{border-top:1px solid var(--line);padding:16px 0 30px;margin-top:22px}
 #budgetDrill .drill-status{margin-top:8px;font-weight:650}
 #budgetDrill .drill-help{margin-top:8px;font-size:14px}
 #budgetDrill .drill-math{line-height:1.6;overflow-wrap:anywhere}
+#budgetDrill #drillMath[hidden]{display:none}
+#confirmedPlan{margin:12px 0;background:#fff6e5;border-radius:10px;padding:14px 16px;color:#7c4600;font-size:15px;line-height:1.65;overflow-wrap:anywhere}
+#confirmedPlan.confirmed{background:#eef8f6;color:#104943}
+#confirmedPlan p{margin:0;padding:6px 0;display:flex;flex-wrap:wrap;column-gap:14px;border-bottom:1px solid #cbe4de}
+#confirmedPlan strong{min-width:145px}#confirmedPlan small{display:block;margin-top:9px;color:#355d5a}
+
 
 /* 상담 유형 선택 */
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
@@ -231,17 +237,18 @@ footer{border-top:1px solid var(--line);padding:16px 0 30px;margin-top:22px}
 <section id="budgetDrill" class="box" data-role="staff" aria-labelledby="drillTitle">
 <h2 id="drillTitle">시연 사례: “2억 원 준비했습니다”</h2>
 <p class="muted">상담 ID: DEMO-200M · 가상 상담 연습 · 공식 금액이나 승인이 아닙니다.</p>
-<p class="drill-help">기존 상담안: 상환 원금 2억 원 + 기존 이자 1,500만 원 + 선납금 800만 원 + 기타 100만 원.</p>
+<p class="drill-help">가상 신청서에는 상환 원금 2억 원, 상담 메모에는 준비 가능한 돈 2억 원으로 적혀 있습니다. 기존 이자 1,500만 원과 후순위증권 매입 800만 원, 수수료 100만 원이 별도라면 두 금액의 뜻을 먼저 확인하세요.</p>
 <p class="drill-help">고객의 답을 받은 뒤 원금과 비용을 확인하세요. 총예산이라면 기존 상담안은 다시 확인해야 합니다.</p>
 <div class="drill-actions"><button type="button" id="drillConfirm" disabled>시연 결과 재확인</button>
 <a href="./customer.html#budgetDrill" target="_blank" rel="noopener">고객 화면 열기 ↗</a></div>
 <div aria-live="polite"><p class="drill-status" id="drillStatus">고객 답변 대기</p><p class="drill-math" id="drillMath"></p></div>
+<div id="confirmedPlan" aria-live="polite"></div>
 <p class="drill-help" id="drillConnection">같은 브라우저의 두 탭에서만 연결됩니다. 이 가상 시연은 위 계산기와 별개이며 실제 데이터는 저장하거나 서버에 보내지 않습니다.</p>
 </section>
 <div class="grid">
 <aside class="stack">
 <section>
-<div class="case"><label for="company">가상 기업 선택</label><select id="company"><option value="0">해솔제작소</option><option value="1">나루가공</option></select><div class="row"><span>이번 만기 원금</span><strong>10억 원</strong></div></div>
+<div class="case"><label for="company">가상 기업 선택</label><select id="company"><option value="0">해솔제작소 · 20% 가정</option><option value="1">나루가공 · 30% 가정</option></select><div class="row"><span>이번 만기 원금</span><strong>10억 원</strong></div></div>
 <h2><i>01</i>상환 조건 설정</h2>
 <div class="pair">
 <label>기준안 상환액 (원)<input id="a" type="number" min="0" max="1000000000" step="1" required></label>
@@ -249,13 +256,14 @@ footer{border-top:1px solid var(--line);padding:16px 0 30px;margin-top:22px}
 </div>
 <input type="range" id="slide" aria-label="비교안 상환액 슬라이더, 만 원" min="0" max="100000" step="1">
 <div class="row muted"><span>0원</span><span id="pct" class="pill"></span><span>10억 원</span></div>
+<p id="targetGap" class="note" aria-live="polite"></p>
 <div class="actions"><button id="minus">−100만 원</button><button id="plus">+100만 원</button><button id="all">전액 상환</button></div>
 <div class="pair">
 <label>기준안 연금리 (%)<input id="r" type="number" min="0" max="100" step=".01" placeholder="미정"></label>
 <label>비교안 연금리 (%)<input id="s" type="number" min="0" max="100" step=".01" placeholder="미정"></label>
 </div>
 <div class="actions"><button id="same">금리 같게</button><button id="example">6%와 5.9% 예시</button><button id="clear">비교 금리 미정</button></div>
-<p class="hint">금리를 각각 입력하세요. 상환율이나 차환 횟수에 따라 금리가 자동으로 바뀌지 않습니다.</p>
+<p class="hint" id="rateSource">가상 기준일 2026.12.17 · 두 안 모두 차환 희망액에 직접 입력한 연 금리를 적용합니다. 예시 금리는 견적이 아니며, 상환율만으로 금리가 달라지지 않습니다.</p>
 </section>
 <section class="review"><div class="row"><h2>상담 전 확인</h2><span class="pill" id="count"></span></div>
 <div id="checks">
@@ -273,6 +281,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 30px;margin-top:22px}
 <div class="row muted"><span class="dot" id="paid"></span><span class="dot other" id="left"></span></div>
 <div class="track"><div id="portion"></div></div>
 <table id="comparison"><thead><tr><th>구분</th><th>기준안</th><th>비교안</th><th>차이</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="reviewState" class="note" role="status"></p>
 <p id="why" class="note"></p>
 <p class="hint">첫해 잔액과 금리가 동일하게 유지된다고 가정합니다. 분기 평균 이자는 연 이자의 ¼입니다. 만기 분기의 이자는 누적 분기 이자를 원 단위 반올림해 연간 합계를 맞춥니다. 후순위 인수액과 수수료는 별도입니다.</p>
 </section>
@@ -292,7 +301,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 30px;margin-top:22px}
 <label>보험료 (만 원)<input id="cost" type="number" min="0" max="100000" step="1" placeholder="미정"></label>
 </div><dl id="insRows"></dl></div>
 <p class="note" id="result"></p>
-<p class="hint">보험 가입 후 금리도 가정입니다. 보장 가치는 이자·보험료 비교와 별도로 검토하세요.</p>
+<p class="hint">보험료 140만 원은 가상 예시입니다. 첫해 이자와 보험료만 비교하며 보증료 절감과 2년 차 혜택은 확인 전이라 제외합니다. 보장 가치는 이자·보험료 비교와 별도로 검토하세요.</p>
 </section>
 </div>
 </div></div>
@@ -411,7 +420,11 @@ function invalidateChecks(){
  for(const check of checks)if(check.disabled)check.checked=false;
  progress();
 }
-function progress(){put('count',[...checks].filter(c=>c.checked).length+' / '+checks.length)}
+function progress(){
+ const n=[...checks].filter(c=>c.checked&&!c.disabled).length;
+ put('count',n+' / '+checks.length);
+ put('reviewState',n===checks.length?'고객용 요약 · 5개 항목 확인 완료 (가상 연습)':'고객용 요약 미확정 · 금액, 금리와 조건을 확인하세요. '+n+' / '+checks.length+' 확인');
+}
 function refresh(){
  const a=get('a'),b=get('b'),A=a==null?null:1e9-a,B=b==null?null:1e9-b;
  by('r').disabled=A===0;by('s').disabled=B===0;
@@ -422,6 +435,9 @@ function refresh(){
  by('minus').disabled=b==null||b<1e6;by('plus').disabled=b==null||b>999e6;
  by('same').disabled=!A||!B||r==null;by('clear').disabled=!B;by('example').disabled=!A||!B;
  put('balance',B===0?'전액 상환':money(B));put('quarter',money(q(ib)));put('diff',delta(ia,ib));
+ const goal=by('company').value==='0'?20:30;
+ const gap=goal*1e7-(b??0);
+ put('targetGap',b==null?'비교안 상환액을 확인하세요.':'비교안 '+money(b)+' · 가상 '+goal+'% 기준'+(gap>0?'까지 '+money(gap)+' 부족':' 충족')+' · 추가 청구가 아닙니다.');
  put('paid','상환 '+money(b));put('left','차환 '+money(B));
  by('portion').style.width=(b??0)/1e7+'%';
  const rate=(x,p)=>!p?'—':x==null?'미정':x.toFixed(2)+'%';
@@ -442,7 +458,7 @@ function refresh(){
  invalidateChecks();
 }
 function reset(){
- const values=by('company').value==='0'?[199e6,200e6,'6.00','6.00',2,20,'5.80',140]:[200e6,300e6,'6.00','6.00',2,25,'6.00',140];
+ const values=by('company').value==='0'?[199e6,200e6,'6.00','6.00',2,20,'5.80',140]:[200e6,200e6,'6.00','6.00',2,25,'6.00',140];
  ['a','b','r','s','years','next','ins','cost'].forEach((id,i)=>by(id).value=values[i]);
  checks.forEach(c=>c.checked=false);progress();refresh();
 }
@@ -468,6 +484,9 @@ function paper(){
  }
  add('h1',by('company').selectedOptions[0].textContent+' 차환 비교 요약');
  if(by('print').disabled){add('p','상환액을 확인한 뒤 다시 출력하세요.');return}
+ add('p',by('reviewState').textContent);
+ add('p',by('targetGap').textContent);
+ add('p',by('rateSource').textContent);
  add('p','만기 원금 10억 원 · 차이는 기준안 대비 비교안의 변화입니다.');
  paper.append(by('comparison').cloneNode(true));paper.lastChild.removeAttribute('id');paper.lastChild.querySelector('tbody').removeAttribute('id');
  add('p',by('why').textContent);
@@ -476,13 +495,20 @@ function paper(){
  add('h2','비교안의 다음 만기 · '+show('years','년 뒤')+' · 상환율 '+show('next','%'));
  add('p',by('futureRows').innerText.replaceAll('\n','  '));add('p',by('end').textContent);
  add('h2','첫해 보험 비교 · 가입 시 금리 '+show('ins','%')+' · 보험료 '+show('cost','만 원'));
+ add('p','보험료 140만 원은 가상 예시입니다. 첫해 이자와 보험료만 비교하며 보증료 절감과 2년 차 혜택은 확인 전이라 제외합니다.');
  add('p',by('insRows').innerText.replaceAll('\n','  '));add('p',by('result').textContent);
  }
  add('h2','확인할 사항');
  add('p','잔액과 금리가 일정하다고 가정했습니다. 분기별 이자는 원 단위로 조정해 연간 합계를 맞춥니다. 후순위 인수액과 수수료는 포함하지 않았습니다.');
  add('p','금액과 금리는 가상 예시입니다. 실제 만기일, 재차환 가능 여부, 금리와 보험 조건은 담당자에게 확인하세요.');
 }
-by('company').onchange=by('reset').onclick=reset;
+by('reset').onclick=reset;
+by('company').onchange=()=>{
+ const existing=by('b').value;
+ reset();
+ by('b').value=existing;
+ refresh();
+};
 by('refiPanel').addEventListener('input',e=>{
  if(e.target.type==='checkbox'){progress();return}
  if(e.target.id==='slide')by('b').value=Number(e.target.value)*10000;
@@ -495,6 +521,42 @@ for(const [id,fn] of Object.entries({
 by('print').onclick=()=>{paper();window.print()};
 reset();
 mountBudgetDrill();
+function showVerifiedPlan(){
+ const state=document.getElementById('drillStatus').textContent.trim();
+ const out=document.getElementById('confirmedPlan');
+ const byBudget=state.endsWith('| 총예산 2억 원');
+ const byPrincipal=state.endsWith('| 상환 원금 2억 원, 비용 별도');
+ const confirmed=state.startsWith('직원 재확인 완료')&&(byBudget||byPrincipal);
+ document.getElementById('drillMath').hidden=!confirmed;
+ out.classList.toggle('confirmed',confirmed);
+ if(!confirmed){
+  out.textContent='미확정 · 고객이 답을 선택한 뒤 직원 화면에서 재확인하면 두 화면에 같은 준비금과 다음 만기 금액이 표시됩니다.';
+  return;
+ }
+ const paid=byBudget?176000000:200000000;
+ const balance=1000000000-paid;
+ const perQuarter=balance*15/1000;
+ const fmt=n=>n.toLocaleString('ko-KR')+'원';
+ const lines=[
+  ['이번 준비금',fmt(paid+24000000)],
+  ['만기일 가정', '상환 원금 '+fmt(paid)+' + 기존 이자 15,000,000원'],
+  ['발행일 가정', '후순위증권 매입 8,000,000원 + 수수료 1,000,000원'],
+  ['편입 희망액',fmt(balance)],
+  ['분기 이자',fmt(perQuarter)+' × 8회 = '+fmt(perQuarter*8)],
+  ['2년 뒤 20% 상환',fmt(balance/5+perQuarter)+' 필요 · 잔액 '+fmt(balance*4/5)],
+  ['2년 뒤 전액 상환',fmt(balance+perQuarter)+' 필요 · 잔액 0원']
+ ];
+ out.replaceChildren();
+ for(const [label,value] of lines){
+  const p=document.createElement('p'),b=document.createElement('strong');
+  b.textContent=label;p.append(b,document.createTextNode(value));out.append(p);
+ }
+ const note=document.createElement('small');
+ note.textContent='DEMO-200M · 만기 10억 원, 연 6% 고정, 2년 가정. 다음 만기 금액은 마지막 분기 이자를 포함합니다. 이후 별도 비용과 실제 일정은 확인이 필요합니다.';
+ out.append(note);
+}
+new MutationObserver(showVerifiedPlan).observe(document.getElementById('drillStatus'),{subtree:true,characterData:true,childList:true});
+showVerifiedPlan();
 </script>
 </body>
 </html>
