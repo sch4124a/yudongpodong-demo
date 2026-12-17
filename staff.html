@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <title>유동포동 · 직원용 차환 상담 연습</title>
-<style>
+<style id="demoStyle">
 *{box-sizing:border-box}
 :root{--ink:#172f40;--muted:#536b7a;--green:#006c60;--line:#d9e2e6;--tint:#e6f6f1}
 body{margin:0;background:#f1f5f6;color:var(--ink);font:15px/1.55 "Pretendard","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.025em;word-break:keep-all}
@@ -76,9 +77,27 @@ footer{border-top:1px solid var(--line);padding:16px 0 30px;margin-top:22px}
 @media(max-width:630px){.half{grid-template-columns:1fr}.brand{font-size:19px;gap:8px}.brand span{font-size:13px;padding-left:9px}.flag{font-size:12px}.wrap{min-height:54px}.grid,.half{gap:12px}.metrics{grid-template-columns:1fr 1fr}.metrics div:first-child{grid-column:1/-1}.metrics strong{font-size:18px}h1{font-size:24px}section{padding:15px}.case{margin:-15px -15px 18px}.row{gap:7px}.top .split{width:100%;justify-content:space-between}.actions button{padding:6px 9px}td,th{font-size:12px;padding:8px 2px;overflow-wrap:anywhere}td:first-child{max-width:54px}.dot{font-size:12px}}
 @page{size:A4;margin:18mm}
 @media print{body{background:white;color:black;font-size:11pt}body>*:not(#paper){display:none!important}#paper{display:block!important}#paper h1{font-size:21pt;margin:8px 0}#paper h2{font-size:14pt;margin-top:22px;border-top:1px solid #aaa;padding:10px 0}#paper th,#paper td{font-size:10pt}#paper p{margin-top:8px}}
+#versionNotice,#versionOpen{--accent:var(--green,var(--blue));position:fixed;right:clamp(12px,3vw,32px);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;box-shadow:0 8px 30px #09234229;border:1px solid var(--line);background:white}
+#versionNotice{width:min(362px,calc(100% - 24px));padding:18px 20px;border-radius:16px;color:#172e43;font-size:15px}
+#versionNotice strong,#versionOpen{display:flex;align-items:center;gap:9px}
+#versionNotice strong{font-size:17px;letter-spacing:-.045em}
+#versionNotice svg,#versionOpen{color:var(--accent)}
+#versionNotice p{margin:5px 0 15px;font-size:14px;color:var(--muted)}
+#versionNotice div{display:flex;gap:8px;justify-content:flex-end}
+#versionNotice button,#versionOpen{font-size:14px;min-height:42px;padding:8px 14px;font-weight:700;border-radius:9px}
+#versionReload{background:var(--accent);color:white;border:1px solid var(--accent)}
+#versionReload:hover{filter:brightness(.9)}
+#versionOpen{border-radius:24px}
+#versionOpen::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 </style>
 </head>
 <body>
+<aside id="versionNotice" aria-labelledby="versionTitle" hidden>
+  <strong id="versionTitle" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2 7M20 4v6h-6"/></svg>새 버전이 나왔어요</strong>
+  <p id="versionHelp">새로고침하면 최신 화면으로 바뀌고 지금 입력한 값은 초기화됩니다.</p>
+  <div><button type="button" id="versionLater">나중에</button><button type="button" id="versionReload" aria-describedby="versionHelp">새로고침</button></div>
+</aside>
+<button type="button" id="versionOpen" aria-controls="versionNotice" hidden>새 버전 보기</button>
 <header><div class="wrap row">
 <div class="brand"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#54e1bd"/><path d="M7 22V11m8 11V6m8 16v-7" fill="none" stroke="#183f48" stroke-linecap="round" stroke-width="4"/></svg>유동포동<span>기금 직원용 상담 연습</span></div>
 <span class="flag">가상 사례 · 사전 연습</span>
@@ -147,8 +166,54 @@ footer{border-top:1px solid var(--line);padding:16px 0 30px;margin-top:22px}
 <footer>사전 연습 전용 · 대회 제출 금지　|　입력값은 서버로 전송하거나 따로 저장하지 않습니다. 사례 변경 시 입력값과 확인 표시가 초기화됩니다.</footer>
 </main>
 <article id="paper"></article>
-<script>
+<script id="demoScript">
 'use strict';
+// 화면을 채우기 전에 이 페이지의 원본만 비교한다. 입력값은 저장하거나 보내지 않는다.
+(function watchVersion(){
+  if(!/^https?:$/.test(location.protocol))return;
+  const notice=document.getElementById('versionNotice');
+  const open=document.getElementById('versionOpen');
+  const later=document.getElementById('versionLater');
+  const reload=document.getElementById('versionReload');
+  const signature=doc=>Array.from(doc.querySelectorAll('title,style#demoStyle,body>header,body>main,body>footer,script#demoScript'),el=>el.outerHTML).join('\n');
+  const original=signature(document);
+  const page=new URL(location.origin+location.pathname);
+  let busy=false,lastSource='';
+  later.onclick=()=>{notice.hidden=true;open.hidden=false;open.focus()};
+  open.onclick=()=>{open.hidden=true;notice.hidden=false;later.focus()};
+  reload.onclick=()=>{
+    const next=new URL(page);
+    next.searchParams.set('v',Date.now());
+    next.hash=location.hash;
+    location.replace(next.href);
+  };
+  async function check(){
+    if(document.hidden||busy)return;
+    busy=true;
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),12000);
+    try{
+      const url=new URL(page);
+      url.searchParams.set('check',Math.floor(Date.now()/45000));
+      const response=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',mode:'same-origin',redirect:'error',signal:controller.signal});
+      if(!response.ok||!response.headers.get('content-type')?.includes('text/html'))return;
+      const source=await response.text();
+      if(source===lastSource||!/<\/html>\s*$/i.test(source))return;
+      const published=new DOMParser().parseFromString(source,'text/html');
+      if(!published.querySelector('main #company')||!published.querySelector('script'))return;
+      lastSource=source;
+      notice.hidden=signature(published)===original;
+      open.hidden=true;
+    }catch{
+      // 연결이 끊기거나 배포가 진행 중이면 다음 확인 때 다시 시도한다.
+    }finally{clearTimeout(timer);busy=false}
+  }
+  window.addEventListener('pageshow',check);
+  window.addEventListener('focus',check);
+  window.addEventListener('online',check);
+  document.addEventListener('visibilitychange',check);
+  setInterval(check,45000);
+})();
 const by=id=>document.getElementById(id);
 const put=(id,t)=>by(id).textContent=t;
 const get=id=>by(id).value!==''&&by(id).validity.valid?Number(by(id).value):null;
