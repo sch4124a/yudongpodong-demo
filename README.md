@@ -4,8 +4,8 @@
 
 - [보증기일 명세](https://sch4124a.github.io/yudongpodong-demo/staff.html#change) · [신규보증 진행](https://sch4124a.github.io/yudongpodong-demo/staff.html#fresh)
 - ‘내가 할 일’에는 기일이 7일 이내인 기업의 다음 업무가 한 건씩 표시됩니다. 전체 보기에서 ‘예정’을 펼치면 이후 업무를 확인할 수 있습니다. 기업명을 누르면 기본정보가 열리고 업무 바로가기에서 서류 열람, 전자약정조회, 매출처 확인과 공개 자료 및 시연 안내를 볼 수 있습니다.
-- 조건변경과 갱신보증은 신청이 접수되면 정보제공 동의에 따라 필요한 서류를 자동으로 조회합니다. [새결금속](https://sch4124a.github.io/yudongpodong-demo/staff.html?v=e9e810d5d6#change/change06)에서 ‘서류 열람’을 누르면 행정정보·등기·온라인 자료 5건의 핵심 내용이 바로 보입니다. 원문은 서류명을 눌러 열고 양옆의 버튼으로 넘길 수 있습니다. 보증기한 전에 끝나는 임대차계약서만 새로 요청합니다.
-- [해든물류](https://sch4124a.github.io/yudongpodong-demo/staff.html?v=e9e810d5d6#change/change03)와 [늘찬식품](https://sch4124a.github.io/yudongpodong-demo/staff.html?v=e9e810d5d6#renew/renew01)은 자가 사업장의 건물 등기에서 주소와 소유자를 확인합니다. 체납이 있는 경우에는 조회 결과와 발급 보류 사유를 보여 주고 납부 확인 후 증명서를 갱신합니다. 모든 조회와 제출은 가상 자료를 사용합니다.
+- 조건변경과 갱신보증은 신청이 접수되면 정보제공 동의에 따라 필요한 서류를 자동으로 조회합니다. [새결금속](https://sch4124a.github.io/yudongpodong-demo/staff.html?v=669455cbe2#change/change06)에서 ‘서류 열람’을 누르면 행정정보·등기·온라인 자료 5건의 핵심 내용이 바로 보입니다. 원문은 서류명을 눌러 열고 양옆의 버튼으로 넘길 수 있습니다. 보증기한 전에 끝나는 임대차계약서만 새로 요청합니다.
+- [해든물류](https://sch4124a.github.io/yudongpodong-demo/staff.html?v=669455cbe2#change/change03)와 [늘찬식품](https://sch4124a.github.io/yudongpodong-demo/staff.html?v=669455cbe2#renew/renew01)은 자가 사업장의 건물 등기에서 주소와 소유자를 확인합니다. 체납이 있는 경우에는 조회 결과와 발급 보류 사유를 보여 주고 납부 확인 후 증명서를 갱신합니다. 모든 조회와 제출은 가상 자료를 사용합니다.
 - [아람모터스](https://sch4124a.github.io/yudongpodong-demo/staff.html#change/change11) 또는 [라온제분](https://sch4124a.github.io/yudongpodong-demo/staff.html#change/change08)에서 상환을 반영한 보증금액, 새 기한, 비율을 입력하면 해지액과 예상 보증료가 계산됩니다. 접수 화면은 기업별로 자동 연결됩니다.
 - [비전센서](https://sch4124a.github.io/yudongpodong-demo/staff.html#renew/renew08)에서 조사서 및 심사서 작성으로 들어가 수출실적 원문을 대조하세요. 수집 자료로 채운 값과 직원이 수정한 값을 구분해 보관합니다. 서류를 열어 인쇄하면 선택한 가상 서류만 출력됩니다.
 - 고객 화면에서 기업 전환을 눌러 신규 신청 전인 수평모빌리티, 서명을 기다리는 결빛공예, 납부를 기다리는 하늬팜을 차례로 확인해 보세요.
