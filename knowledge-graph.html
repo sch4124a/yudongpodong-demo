@@ -4,120 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LanB74613/yc4GE4wDWtAAFHrYEaQFY69a2MgFxjxOU='; style-src 'unsafe-inline'; font-src 'self' data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-53aw094Xzdy8vF0zRSaPmxJjvOSH2IxBerPByiMXbqo='; style-src 'unsafe-inline'; font-src 'self' data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>누리봄테크 지식그래프 | 유동포동 PLUS BLUE</title>
 <link rel="icon" href="data:,">
 <style>@font-face{font-family:PB;src:url("PretendardVariable-9599f12fd4.woff2") format("woff2");font-weight:100 950;font-display:swap}
-:root{color-scheme:dark;--bg:#09182d;--ink:#f7fbff;--sub:#bccee4;--teal:#66ebd4;--gold:#ffcc73;--rule:#284461;--base:min(1vw,1.77vh)}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 51% 33%,#102949 0,transparent 65%),var(--bg);color:var(--ink);font-family:PB,'Malgun Gothic',sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;min-height:100vh;display:grid;place-items:center}
-button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none;touch-action:manipulation}
-button{font-weight:600;padding:0}
-button:focus-visible,a:focus-visible,.stage:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
-button:hover,a:hover{color:var(--teal)}
-main{width:min(100%,185vh);height:100vh;height:100dvh;min-height:475px;padding:0 3.35%;display:flex;flex-direction:column;overflow:hidden}
-header,.brand,.actions,nav,footer,.intro,#totals,.firm,.row,#modes{display:flex;align-items:center}
-header{border-bottom:1px solid var(--rule);height:8.5%;min-height:44px;gap:calc(2.2 * var(--base));flex-shrink:0}
-.brand{gap:calc(.78 * var(--base));font-size:calc(1.48 * var(--base));white-space:nowrap;letter-spacing:-.4px}
-.brand svg{width:calc(2.28 * var(--base))}
-.brand b{font-weight:820;letter-spacing:.015em}
-.brand span{color:var(--teal);font-weight:650}
-.firm{gap:.85em;font-size:calc(1.16 * var(--base));color:var(--sub);font-weight:600;border-left:1px solid #45617a;padding-left:calc(2 * var(--base))}
-.firm span{font-weight:450}
-.actions{margin-left:auto;gap:10px}
-.actions button{display:flex;align-items:center;gap:7px;padding:.47em .8em;border:1px solid #496078;border-radius:8px;font-size:clamp(12px,calc(1.05 * var(--base)),22px);color:#e3edfc;white-space:nowrap}
-.actions button:hover{background:#1e3a58}
-.actions button svg{width:1.15em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round}
-#slide{flex:1;display:grid;min-height:0;grid-template-rows:20.5% 1fr 12%}
-.intro{justify-content:space-between;gap:1em}
-h1,h2,h3,p{margin:0;letter-spacing:-.035em}
-h1{font-size:calc(2.75 * var(--base));font-weight:740;line-height:1.2}
-h1 em{font-style:normal;color:var(--teal)}
-#description{font-size:calc(1.36 * var(--base));line-height:1.4;color:var(--sub);margin-top:.48em}
-#totals{gap:calc(1.5 * var(--base));align-self:center}
-#totals span{display:flex;flex-direction:column;font-size:calc(1 * var(--base));text-align:center;color:var(--sub);min-width:3.2em;font-weight:550}
-#totals b{font-size:2.1em;font-weight:710;color:var(--ink);margin-top:.12em}
-#totals span:last-child b{color:var(--teal)}
-.stage{min-height:0;position:relative;border:1px solid #244361;border-radius:16px;overflow:hidden;background:radial-gradient(#6387ae24 .9px,transparent 1.2px) center/20px 20px,linear-gradient(115deg,#0e2541b0,#0a1b30d9)}
-#graph{display:block;width:100%;height:100%}
-#graph text{font-family:PB,'Malgun Gothic',sans-serif;letter-spacing:-.02em;user-select:none;pointer-events:none}
+html,body,main{height:100%;width:100%;margin:0;overflow:hidden;background:#09192e;color:#f7fbff}
+main{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#132e4d,transparent 80%),#09192e}
+svg{display:block;width:100%;height:100dvh;max-height:100%;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+svg text{font-family:PB,'Malgun Gothic',sans-serif;letter-spacing:-.015em;pointer-events:none}
 .node{cursor:pointer;outline:none}
-.node .surface,.map-node{transition:opacity .16s,stroke .16s,fill .16s}
-.node:is(:hover,:focus-visible) .surface{stroke:#fff;stroke-width:3;filter:drop-shadow(0 0 7px #7ce8fa45)}
 .edge{pointer-events:none}
-#graph .dim{opacity:.19}
-#graph .lit{opacity:1;stroke:#a9f9f1;stroke-width:2.8}
-#finding{display:flex;align-items:center;justify-content:center;gap:.8em;font-size:calc(1.55 * var(--base));font-weight:540;letter-spacing:-.02em}
-#finding b{color:var(--gold);font-weight:720}
-#finding i,footer i{font-style:normal;color:#6a8cb1}
-#finding strong{color:var(--teal);font-weight:700}
-#finding button{padding:.33em .75em;font-size:.8em;border:1px solid #4d7398;color:#d8edff;border-radius:22px}
-#finding button:hover{background:#204266}
-#finding .swatch{display:inline-flex;align-items:center;gap:6px;font-size:.82em;font-weight:580}
-.swatch:before{content:"";width:.65em;height:.65em;border-radius:50%;background:var(--c)}
-nav{justify-content:center;gap:calc(1.45 * var(--base));height:8.7%;border-top:1px solid var(--rule);flex-shrink:0;min-height:45px}
-#modes{gap:.5em}
-#modes button,.arrow{font-size:calc(1.25 * var(--base));font-weight:580;letter-spacing:-.02em;color:var(--sub);padding:.58em 1.28em;border-radius:9px;white-space:nowrap}
-#modes button i{font:inherit;font-weight:700;margin-right:.6em;color:#91aacf}
-#modes button[aria-pressed=true]{background:#dffaf6;color:#093235;font-weight:750}
-#modes button[aria-pressed=true] i{color:#127665}
-#modes button:hover:not([aria-pressed=true]),.arrow:hover{background:#213e5e}
-.arrow{font-size:calc(1.8 * var(--base));padding:.12em .46em;border:1px solid #46607d}
-footer{height:4.5%;min-height:23px;justify-content:space-between;color:#afc3db;font-size:calc(.95 * var(--base));font-weight:480}
-footer i{padding:0 4px}footer a{color:#9dddf7}
-dialog{margin:0 0 0 auto;padding:0;min-height:100dvh;height:100dvh;width:min(490px,95vw);max-width:100vw;max-height:100dvh;background:#10253d;color:var(--ink);border:0;border-left:1px solid #476584;box-shadow:-20px 0 50px #0004}
-dialog::backdrop{background:#020c1db8}
-.drawer{padding:22px clamp(18px,2vw,30px) 50px}
-.row{gap:12px}.row span,#back{color:var(--teal);font-size:16px;font-weight:650}
-#exit{font-size:33px;line-height:1;margin-left:auto;min-width:42px;height:42px;border:1px solid #577088;border-radius:8px}
-h2{font-size:30px;line-height:1.26;margin:18px 0}
-h3{font-size:21px;margin:30px 0 12px}
-#attributes p{font-size:19px;color:var(--gold);line-height:1.5}
-dl{margin:14px 0;display:grid;grid-template-columns:110px 1fr;line-height:1.5;font-size:16px}
-dt,dd{padding:8px 0;border-bottom:1px solid #2f4862;margin:0;overflow-wrap:anywhere}dt{color:#a6bdd8}dd{font-weight:520}
-#links button{display:flex;align-items:center;text-align:left;padding:13px 12px;gap:10px;border-radius:8px;background:#1a3857;width:100%;margin:7px 0;line-height:1.4}
-#links button:hover{background:#245276}#links small{color:#93def3;min-width:94px;font-size:14px}#links button span{flex:1}
-@media (max-aspect-ratio: 4/3) {
- main{width:100%;height:min(100dvh,84vw);min-height:540px}header{height:10%}
- .intro h1{font-size:3.4vw}#description{font-size:1.7vw}#totals span{font-size:1.23vw}
- .firm,.brand,footer,#modes button{font-size:1.55vw}.brand b{font-size:1.8vw}.arrow{font-size:2.6vw}#finding{font-size:1.8vw}
-}
-@media (max-width:700px) and (orientation:portrait) {
- body{display:block}
- main{height:auto;min-height:100dvh;overflow:visible;padding:0 14px}
- header{height:60px}.firm{display:none}.brand{gap:6px;font-size:14px}.brand b{font-size:15px}.brand svg{width:23px}.actions{gap:5px}.actions button{padding:6px 7px;font-size:12px}#full span{display:none}
- #slide{display:block}.intro{display:block;padding:19px 0 12px}h1,.intro h1{font-size:24px;line-height:1.3}#description{font-size:15px;line-height:1.4;margin-top:8px}
- #totals{display:none}.stage{height:auto;overflow:auto}.stage #graph{width:100%;height:auto}
- #finding{font-size:15px;line-height:1.5;padding:14px 0;flex-wrap:wrap;gap:6px 10px}
- #finding i{display:none}#finding .swatch{font-size:13px}
- nav{position:sticky;bottom:0;padding:8px 0;background:var(--bg);z-index:1;height:auto;min-height:52px}
- #modes{width:100%;gap:3px;justify-content:space-between}#modes button{font-size:13px;padding:10px 6px;flex:1}
- #modes i,.hint,.arrow{display:none}footer{height:38px;font-size:11px}
- .all .stage #graph{width:1080px}
-}
-@media (orientation:landscape) and (max-height:480px){main{min-height:0}header{min-height:30px}nav{min-height:30px}footer{min-height:13px}.actions button{font-size:10px;padding:3px 6px}.stage{border-radius:9px}.brand svg{height:25px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.surface{transition:stroke .15s,fill .15s}
+.node:is(:hover,:focus-visible,.picked) .surface{stroke:#f5fcff;stroke-width:3.2;filter:drop-shadow(0 0 8px #77e6ff44)}
+.dim{opacity:.2}
+.lit{opacity:1;stroke:#a8f6ef;stroke-width:3}
+@media(orientation:portrait){main.map{overflow:auto;display:block}main.map svg{min-width:1080px;touch-action:pan-x pan-y pinch-zoom}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-<header>
- <div class="brand"><svg viewBox="0 0 40 40" width="39" height="39" aria-hidden="true"><path d="M9 20 30 8M9 20l21 12M30 8v24" fill="none" stroke="#8cdafa" stroke-width="2.4"/><circle cx="9" cy="20" r="7" fill="#55e1d0"/><circle cx="30" cy="8" r="5.5" fill="#94b8ff"/><circle cx="30" cy="32" r="5.5" fill="#fff"/></svg><b>PLUS BLUE</b><span>지식그래프</span></div>
- <div class="firm">누리봄테크<span>2026년 기한연장</span></div>
- <div class="actions"><button id="save" title="지식그래프 JSON 저장"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>JSON</button><button id="full" title="전체 화면 (F)"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><span>전체 화면</span></button></div>
-</header>
-<section id="slide" aria-live="polite">
- <div class="intro"><div><h1 id="question"></h1><p id="description"></p></div><div id="totals"></div></div>
- <div class="stage" tabindex="0" aria-label="지식그래프. 개체를 선택하면 상세 정보가 열립니다."><svg id="graph" viewBox="0 0 1440 472" role="group" aria-label="누리봄테크 지식그래프"></svg></div>
- <div id="finding"></div>
-</section>
-<nav aria-label="지식그래프 보기"><button id="prev" class="arrow" aria-label="이전 보기">←</button><div id="modes"></div><button id="next" class="arrow" aria-label="다음 보기">→</button></nav>
-<footer><span>유동포동 <i>·</i> 가상 기업 시연 <i>·</i> 2026. 12. 18.</span><span class="hint">항목을 눌러 근거 확인 <i>·</i> ← → 화면 이동 <i>·</i> F 전체 화면</span><a href="./staff.html?v=6d49fd447f#change/change" rel="noopener" target="_blank">직원 화면 열기 ↗</a></footer>
-</main>
-<dialog id="detail" aria-labelledby="detail-title"><div class="drawer">
- <div class="row"><button id="back" hidden>← 이전 항목</button><span id="kind"></span><button id="exit" aria-label="상세 닫기">×</button></div>
- <h2 id="detail-title"></h2><div id="attributes"></div><h3 id="count"></h3><div id="links"></div></div>
-</dialog>
+<main><svg id="graph" viewBox="0 0 1440 810" role="group" aria-label="누리봄테크 지식그래프"></svg></main>
 <script id="data" type="application/json">{
   "nodes": [
     {
@@ -1964,114 +1871,94 @@ dt,dd{padding:8px 0;border-bottom:1px solid #2f4862;margin:0;overflow-wrap:anywh
 <script>'use strict';
 (()=>{
 const $=s=>document.querySelector(s),raw=$('#data').textContent,{nodes,edges}=JSON.parse(raw),idmap=new Map(nodes.map(n=>[n.id,n]));
-const graph=$('#graph'),dialog=$('#detail'),small=matchMedia('(max-width:700px) and (orientation:portrait)');
+const graph=$('#graph'),small=matchMedia('(orientation:portrait)');
 const by=who=>idmap.get(who),ofType=t=>nodes.filter(o=>o.type===t),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const out=(id,kind)=>edges.filter(e=>e.subject===id&&e.relation===kind).map(e=>e.object);
 const input=(id,kind)=>edges.filter(e=>e.object===id&&e.relation===kind).map(e=>e.subject);
-const names=['해지 계획','대표자 지분','업무 흐름','전체 관계망'],tags=['release','shares','workflow','network'];
+const tags=['release','shares','workflow','network'];
 const teal='#61e9d3',sky='#98bfff',white='#f7fbff',grey='#bed3ec',gold='#ffd079',lilac='#c8adff';
-const facts={
-D15:'최초 보증금액의 10% 이상을 매년 해지합니다. 대표자의 지분 변동을 확인하는 근거이기도 합니다.',
-D16:'해지 계획은 매년 3,000만 원입니다. 2026년 말까지 누적 목표는 6,000만 원입니다.',
-D31:'지난해 보증금액은 3억 원에서 2억 9,000만 원으로 감소했습니다. 이미 해지한 보증은 1,000만 원입니다.',
-D41:'대출 상환 예정액은 1,000만 원입니다. 보증비율 80%를 적용한 보증 해지 예정액은 800만 원이며, 은행의 상환 확인이 남았습니다.',
-D27:'2025년 11월 신주 4,000주 발행을 등기했습니다. 증자 후 발행주식은 24,000주입니다.',
-D28:'증자 전 발행주식은 20,000주, 대표자 보유 주식은 14,000주로 지분율은 70%입니다.',
-D44:'다른 주주가 신주 4,000주를 인수해 보유량이 6,000주에서 10,000주로 늘었습니다. 대표자의 보유량은 14,000주로 그대로이며 지분은 58.3%입니다.',
-'task:59':'지난해 해지 실적과 오늘의 상환 신청을 구분합니다. 은행 회신으로 실제 상환액을 대조할 일이 남았습니다.',
-'task:61':'새 주주명부로 신주 4,000주의 인수 내역과 대표자 지분을 확인했습니다.'};
-let scene=0,trail=[],active='',anchor;
+let scene=2,selected='',touch=null;
 const line=(x1,y1,x2,y2,c,w=2,extra='')=>`<path class="edge" d="M${x1} ${y1} L${x2} ${y2}" fill="none" stroke="${c}" stroke-width="${w}" ${extra}/>`;
 const path=(d,c,w=2,extra='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${extra}/>`;
 const label=(x,y,s,z,c=white,wt=600,align='middle')=>`<text x="${x}" y="${y}" fill="${c}" font-size="${z}" font-weight="${wt}" text-anchor="${align}">${esc(s)}</text>`;
 const box=(x,y,w,h,border,fill,r=14,sw=1.7)=>`<rect class="surface" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${border}" stroke-width="${sw}"/>`;
 const dot=(x,y,r,c,stroke='none',sw=1,cls='')=>`<circle class="${cls}" cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${stroke}" stroke-width="${sw}"/>`;
-const node=(id,html,cls='')=>`<g class="node ${cls}" role="button" tabindex="0" data-id="${esc(id)}" aria-label="${esc(by(id).type+' '+by(id).name)}"><title>${esc(by(id).name)}</title>${html}</g>`;
+const node=(id,html,cls='')=>`<g class="node ${cls}" role="button" tabindex="0" data-id="${esc(id)}" aria-label="${esc(by(id).type+' '+by(id).name)}">${html}</g>`;
 function curve(x,y,x2,y2,color){
  const h=(x2-x)*.53;
  return path(`M${x} ${y} C${x+h} ${y} ${x2-h} ${y2} ${x2-7} ${y2}`,color,2.5)+`<path d="M${x2-11} ${y2-6}l11 6-11 6z" fill="${color}"/>`;
 }
-function paper(x,y,c){
- return `<g transform="translate(${x},${y})" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M1 1h17l9 9v24H1zM18 2v9h8M7 18h14M7 24h10"/></g>`;
+const titles={'event:e1':'신규보증','event:e6':'2025년 기한연장','event:e10':'2026년 기한연장',D28:'증자 전 주주명부',D44:'증자 후 주주명부',P001:'금융거래확인서 회신'};
+const name=id=>titles[id]||by(id).name;
+function sheet(id,x,y,w,h,c,z=24){
+ return node(id,box(x,y-h/2,w,h,c,'#112e4a',15,1.9)+
+ label(x+51,y+7,id,20,c,700)+line(x+95,y-h*.25,x+95,y+h*.25,c+'80',1.4)+
+ label(x+116,y+z*.34,name(id),z,white,655,'start'));
 }
-const dateStr=s=>String(s).replaceAll('-','.');
-const docNotes={
- D15:['매년 최초 보증금액의 10% 이상 해지','대표자의 지분 변동을 확인할 근거'],
- D16:['올해 말까지 누적 해지 목표 6,000만 원'],
- D31:['작년에 해지한 보증액 1,000만 원'],
- D41:['올해 갚겠다고 신청한 대출금 1,000만 원'],
- D28:['증자 전 20,000주 중 대표자 14,000주'],
- D27:['신주 4,000주 발행 · 총 24,000주'],
- D44:['다른 주주가 신주 4,000주 인수']};
-const titleDoc=id=>id==='D28'?'증자 전 주주명부':id==='D44'?'새 주주명부':by(id).name;
-const eventName={'event:e1':'신규보증','event:e6':'2025년 기한연장','event:e10':'2026년 기한연장'};
-function focusGraph(shares,mobile) {
+function focusGraph(shares,mobile){
  const tid=shares?'task:61':'task:59',task=by(tid),ids=out(tid,'근거 서류');
  if(shares)ids.sort((a,b)=>['D15','D28','D27','D44'].indexOf(a)-['D15','D28','D27','D44'].indexOf(b));
- const accent=shares?teal:gold,flag=shares?'지분 확인 완료':'은행 상환 확인 전';
- const bag=new Map();let lines='',parts='';
+ const accent=shares?teal:gold;
+ const bag=new Map();let l='',p='';
  if(mobile){
-   parts+=node(tid,box(19,15,352,79,accent,'#14314a',15,2)+label(195,46,task.name,22,white,760)+label(195,75,flag,16,accent));
-   ids.forEach((id,i)=>{
-    const yy=109+i*112,ev=out(id,'편철 사건')[0],color=i===3?accent:i===2?teal:sky;
-    const note=docNotes[id][shares?1:0]||docNotes[id][0];
-    lines+=line(24,94,24,yy+53,'#5982a7')+line(24,yy+53,42,yy+53,color)+dot(24,yy+53,4,color);
-    parts+=node(id,box(42,yy,330,99,color,'#112e4b',12)+label(57,yy+23,id,14,color,700,'start')+label(357,yy+23,eventName[ev],14,grey,520,'end')+label(57,yy+51,titleDoc(id),20,white,730,'start')+label(57,yy+79,note,15.1,color,600,'start'));
-   });
-   return lines+parts;
+  p+=node(tid,box(33,23,374,76,accent,'#163752',34,2)+label(220,70,task.name,26,white,730));
+  ids.forEach((id,i)=>{
+   const y=184+i*165,c=i===3?accent:i===2?teal:sky,ev=out(id,'편철 사건')[0];
+   l+=line(38,i===0?68:y-165,38,y,sky)+line(38,y,66,y,c)+dot(38,y,5,c)+line(226,y+33,226,y+61,c);
+   p+=node(id,box(65,y-33,357,66,c,'#16334f')+label(101,y+7,id,17,c,740)+label(139,y+7,name(id),18,white,660,'start'));
+   p+=node(ev,box(123,y+57,207,47,c+'99','#142f47',24)+label(226,y+87,name(ev),17,c));
+  });
+  return l+p;
  }
- parts+=label(197,35,shares?'확인을 마친 일':'이어받을 일',20,grey,630)+label(729,35,'근거 서류  4건',20,grey,630)+label(1233,35,'서류가 속한 사건',20,grey,630);
- const cy=250;
- lines+=dot(197,cy,141,'none','#3b5676',1.1)+dot(197,cy,130,'none',accent+'3b',1.8);
- parts+=node(tid,dot(197,cy,118,shares?'#0b433f':'#412f23',accent,2.6,'surface')+dot(197,cy-60,6,accent)+label(197,cy-15,shares?'증자 후':'보증 해지',30,white,740)+label(197,cy+22,shares?'대표자 지분':'계획',30,white,740)+label(197,cy+65,flag,18,accent,680));
+ p+=node(tid,dot(192,405,146,shares?'#0e423e':'#3c3029',accent,3,'surface')+
+ label(192,393,shares?'증자 후':'보증 해지',35,white,735)+label(192,440,shares?'대표자 지분':'계획',35,white,735));
  ids.forEach((id,i)=>{
-   const ev=out(id,'편철 사건')[0],yy=101+i*100,dx=474,w=505,c=i===3?accent:i===2&&!shares?teal:sky;
-   const note=docNotes[id][shares?1:0]||docNotes[id][0];
-   const ay=cy+(i-1.5)*35,ax=197+Math.sqrt(118**2-(ay-cy)**2);
-   lines+=curve(ax,ay,dx-1,yy,c+'d9')+dot(ax,ay,5,c,'#10213a',2);
-   (bag.get(ev)||bag.set(ev,[]).get(ev)).push({yy,c});
-   const r=titleDoc(id);
-   parts+=node(id,box(dx,yy-42,w,84,c+'a8',i===3?(shares?'#0e383d':'#302d2b'):'#122e4b',13,1.8)+
-    paper(dx+27,yy-26,c)+label(dx+41,yy+29,id,16,c,680)+
-    label(dx+84,yy-5,r,24,white,715,'start')+label(dx+84,yy+24,note,20,c,590,'start'));
+  const ev=out(id,'편철 사건')[0],y=117+i*192,c=i===3?accent:i===2&&!shares?teal:sky;
+  const ay=405+(i-1.5)*58,ax=192+Math.sqrt(146**2-(ay-405)**2);
+  l+=curve(ax,ay,464,y,c)+dot(ax,ay,5,c);
+  if(!bag.has(ev))bag.set(ev,[]);
+  bag.get(ev).push({y,c});
+  p+=sheet(id,464,y,492,107,c,27);
  });
  for(const [ev,rows] of bag){
-  const yy=rows.reduce((a,r)=>a+r.yy,0)/rows.length,c=rows[rows.length-1].c,att=by(ev).attributes;
-  for(const row of rows)lines+=curve(979,row.yy,1090,yy+(row.yy-yy)*.34,row.c+'ac');
-  parts+=node(ev,box(1090,yy-43,285,86,c+'80','#122a46',43)+label(1232,yy-5,eventName[ev],23.5,white,700)+label(1232,yy+23,att.종료일?dateStr(att.종료일):'2026.12.18  ·  신청 접수',18.5,c,570));
+   const y=rows.reduce((a,r)=>a+r.y,0)/rows.length,c=rows.at(-1).c;
+   for(const r of rows)l+=curve(956,r.y,1081,y+(r.y-y)*.24,r.c);
+   p+=node(ev,box(1081,y-51,321,102,c,'#152f4b',51,2)+label(1241,y+10,name(ev),28,white,690));
  }
- return lines+parts;
+ return l+p;
 }
 function workflow(mobile){
- const steps=ofType('업무 단계');
  let l='',p='';
- if(!mobile)p=label(202,39,'수행 주체',20,grey)+label(669,39,'업무 단계',20,grey)+label(1192,39,'생성한 기록',20,grey);
- steps.forEach((q,i)=>{
-  const k=q.id,a=out(k,'수행 주체')[0],made=out(k,'생성'),c=[sky,lilac,gold,teal][i],y=96+i*100;
+ ofType('업무 단계').forEach((q,i)=>{
+  const k=q.id,actor=out(k,'수행 주체')[0],made=out(k,'생성'),c=[sky,lilac,gold,teal][i];
   if(mobile){
-   const top=15+132*i;
-   l+=i?line(40,top-16,40,top+18,sky):'';
-   p+=node(k,box(13,top,364,119,c,'#122c46',16)+label(30,top+29,'0'+(i+1)+'   '+by(a).name,17,c,660,'start')+label(30,top+61,q.name,21,white,700,'start')+label(30,top+94,'생성한 기록    '+made.join(' · '),16,grey,570,'start'));
-   return;
+   const y=60+i*186;
+   if(i)l+=line(232,y-147,232,y-34,'#7baac7',2.5);
+   l+=line(103,y,138,y,c)+path('M129 '+(y-5)+'l8 5-8 5',c,2);
+   p+=node(actor,box(8,y-24,95,48,c,'#152c46',24)+label(55,y+6,name(actor),18,c,665));
+   p+=node(k,box(139,y-32,282,64,c,'#163854',11,2)+label(280,y+7,q.name,21,white,705));
+   made.forEach((key,j)=>{
+    const cy=y+56+40*j;
+    l+=line(232,cy,267,cy,c)+line(232,y+32,232,cy,c);
+    p+=node(key,box(156,cy-18,257,36,c+'90','#122b44',7)+label(167,cy+5,key,13,c,720,'start')+label(219,cy+5,name(key),14.5,white,590,'start'));
+   });return;
   }
-  const when=q.attributes.처리일시.replaceAll('-','.');
-  p+=node(a,box(100,y-32,204,64,c+'99','#173351',34)+label(202,y+8,by(a).name,24,c,680));
-  l+=line(315,y,481,y,c+'bf',2.5)+path(`M315 ${y-6}l-10 6 10 6`,c,2.5);
-  if(i)l+=line(667,y-60,667,y-39,'#9fbedb',2.8)+path(`M660 ${y-46}l7 6 7-6`,'#9fbedb',2.4);
-  p+=node(k,box(481,y-38,374,76,c,'#102b46',12,2)+label(520,y+8,'0'+(i+1),22,c,750)+label(559,y-2,q.name,23,white,670,'start')+label(559,y+23,when,17,grey,540,'start'));
+  const y=100+i*190;
+  p+=node(actor,box(49,y-43,217,86,c,'#142f4b',43,2)+label(157,y+10,name(actor),29,c,710));
+  l+=curve(266,y,419,y,c);
+  if(i)l+=line(619,y-139,619,y-54,'#98bada',3)+path('M610 '+(y-65)+'l9 10 9-10','#98bada',3);
+  p+=node(k,box(419,y-52,400,104,c,'#113450',17,2.6)+label(464,y+9,'0'+(i+1),24,c,750)+label(506,y+10,q.name,28,white,710,'start'));
   made.forEach((key,j)=>{
-   const y2=y+(j-(made.length-1)/2)*31;
-   let name=by(key).name.replace(' 회신 · 작성자',' 회신');
-   l+=curve(855,y,1025,y2,c+'bf');
-   p+=node(key,box(1025,y2-14.3,334,28.6,c+'50','#173650',6)+label(1035,y2+6,key,16,c,700,'start')+label(1098,y2+6,name,17.5,white,620,'start'));
+    const y2=y+(j-(made.length-1)/2)*65;
+    l+=curve(819,y,977,y2,c);
+    p+=sheet(key,977,y2,421,made.length===1?83:56,c,23);
   });
  });
  return l+p;
 }
-
 function network(){
  const positions=new Map(),palette={'기업':teal,'보증':teal,'사건':sky,'서류·기록':'#b4d5f9','이어받을 일':gold,'확인사항':'#ffaaa1','업무 단계':lilac,'주체':'#90dfad','근거 규정':'#cbd1e0'};
- const add=(id,x,y,w,h,name,c=palette[by(id).type])=>positions.set(id,{x,y,w,h,name,c});
+ const add=(id,x,y,w,h,name,c=palette[by(id).type])=>positions.set(id,{x,y:24+y*1.62,w,h:h*1.16,name,c});
  const co=ofType('기업')[0],ca=ofType('보증')[0];
  add(co.id,99,223,146,57,co.name);add(ca.id,307,223,184,57,'보증 '+ca.name.slice(-6));
  const events=ofType('사건'),xs=[203,464,644,827,1007,1264,116,354,601,921];
@@ -2115,57 +2002,17 @@ function network(){
  return links+fg+body;
 }
 function draw(){
- const phone=small.matches;const all=scene===3;
- const info=[
-  ['같은 <em>1,000만 원</em>, 이미 갚은 돈일까요?','보증 해지 계획과 연결된 서류 4건에서 지난해 실적과 올해 신청을 구분합니다.'],
-  ['새로 발행한 <em>4,000주</em>, 누가 받았을까요?','증자 전후 주주명부를 대조하면 대표자의 보유 주식 수와 지분 변화를 확인할 수 있습니다.'],
-  ['신청서 한 장이 <em>어디에서 왔을까요?</em>','업무를 누가 수행했고, 그 과정에서 어떤 서류가 생겼는지 따라갑니다.'],
-  ['<em>서류 47건</em>이 사건 10개로 이어집니다.','주황색은 보증 해지 계획과 근거 서류 4건입니다. 항목을 선택하면 연결 관계와 등록 내역이 열립니다.']
- ];
- $('main').classList.toggle('all',all);
- $('#question').innerHTML=info[scene][0];
- $('#description').textContent=(phone?'누리봄테크 · ':'')+info[scene][1]+(phone&&all?' 좌우로 밀어 전체를 보세요.':'');
- $('#totals').innerHTML=[['개체',nodes.length],['관계',edges.length],['서류',ofType('서류·기록').length]].map(([k,v])=>`<span>${k}<b>${v}</b></span>`).join('');
- graph.setAttribute('viewBox',phone&&!all?'0 0 390 560':'0 0 1440 472');
- graph.innerHTML=scene<2?focusGraph(scene===1,phone):scene===2?workflow(phone):network();
- $('.stage').scrollLeft=0;
- const sel=[
-  '<span>대출 상환 신청 <b>1,000만 원</b> × 보증비율 80%</span><span> = 보증 해지 예정 <strong>800만 원</strong></span>',
-  '<span>대표자 보유 <b>14,000주</b> ÷ 발행주식 24,000주</span><span> = 대표자 지분 <strong>58.3%</strong></span>',
-  '<span>고객이 서명한 <b>조건변경 신청서</b>를 시스템이 자료 수집에 사용합니다.</span><button data-id="D41">D41 연결 보기 ↗</button>',
-  [['기업·보증',teal],['사건',sky],['서류·기록','#b4d5f9'],['이어받을 일',gold],['확인사항','#ffaaa1'],['업무 단계',lilac],['주체','#90dfad'],['근거 규정','#cbd1e0']].map(([k,c])=>`<span class="swatch" style="--c:${c}">${k}</span>`).join('')
- ];
- $('#finding').innerHTML=sel[scene];
- document.querySelectorAll('[data-scene]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.scene)===scene?'true':'false'));
+ const portrait=small.matches,all=scene===3;
+ $('main').classList.toggle('map',all);$('main').scrollLeft=0;selected='';
+ graph.setAttribute('viewBox',portrait&&!all?'0 0 440 810':'0 0 1440 810');
+ graph.innerHTML=scene<2?focusGraph(scene===1,portrait):scene===2?workflow(portrait):network();
 }
-function switchTo(i){
- scene=(i+4)%4;
- if(dialog.open)dialog.close();
- draw();
- try{history.replaceState(null,'','#'+tags[scene])}catch{}
-}
-function details(id,keep=true){
- const n=by(id);if(!n)return;
- if(!dialog.open){anchor=document.activeElement;active='';trail=[];}
- if(keep&&active&&active!==id)trail.push(active);
- active=id;
- $('#kind').textContent=n.type+'   /   '+id;
- $('#back').hidden=trail.length===0;
- $('#detail-title').textContent=n.name;
- const map={client:'고객',staff:'담당자',bank:'은행',system:'시스템',collect:'서류 수집',apply:'기한연장 신청'};
- const attrs=Object.entries(n.attributes).filter(([k])=>!['처리키','근거키','구분','서류명','문서ID'].includes(k)).map(([k,v])=>{
-   const value=k==='사건'&&by('event:'+v)?by('event:'+v).name:map[v]||v;
-   return `<dt>${esc(k)}</dt><dd>${esc(value)}</dd>`;
- }).join('');
- $('#attributes').innerHTML=(facts[id]?'<p>'+esc(facts[id])+'</p>':'')+'<dl>'+attrs+'</dl>';
- const related=edges.filter(e=>e.subject===id||e.object===id);
- $('#count').textContent='연결된 관계 '+related.length+'건';
- $('#links').innerHTML=related.map(e=>{
-  const dir=e.subject===id,other=dir?e.object:e.subject;
-  return `<button data-id="${esc(other)}"><small>${dir?'→':'←'} ${esc(e.relation)}</small><span>${esc(by(other).name)}</span> ›</button>`;
- }).join('');
- if(!dialog.open)dialog.showModal();
- dialog.scrollTop=0;$('#exit').focus({preventScroll:true});
+function fromUrl(){const i=tags.indexOf(location.hash.slice(1));scene=i<0?2:i;draw()}
+function switchTo(i){scene=(i+4)%4;draw();try{history.replaceState(null,'','#'+tags[scene])}catch{}}
+function select(id){
+ selected=id===selected?'':id;
+ for(const el of graph.querySelectorAll('[data-id]'))el.classList.toggle('picked',el.dataset.id===selected);
+ hover(selected);
 }
 function hover(id){
  if(scene!==3)return;
@@ -2177,43 +2024,37 @@ function hover(id){
  });
  graph.querySelectorAll('[data-id]').forEach(g=>g.classList.toggle('dim',!!id&&!near.has(g.dataset.id)));
 }
-graph.addEventListener('pointerover',e=>hover(e.target.closest('[data-id]')?.dataset.id));
-graph.addEventListener('pointerleave',()=>hover());
-graph.addEventListener('focusin',e=>hover(e.target.closest('[data-id]')?.dataset.id));
-graph.addEventListener('focusout',()=>hover());
-dialog.addEventListener('close',()=>{if(anchor?.isConnected)anchor.focus({preventScroll:true});hover()});
-$('#back').onclick=()=>details(trail.pop(),false);
-$('#exit').onclick=()=>dialog.close();
-$('#modes').innerHTML=names.map((w,i)=>`<button data-scene="${i}"><i>0${i+1}</i>${w}</button>`).join('');
-document.addEventListener('click',e=>{
- if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left){dialog.close();return}
- const chosen=e.target.closest('[data-scene]');if(chosen)return switchTo(Number(chosen.dataset.scene));
- const obj=e.target.closest('[data-id]');if(obj)details(obj.dataset.id);
-});
-$('#next').onclick=()=>switchTo(scene+1);$('#prev').onclick=()=>switchTo(scene-1);
-$('#save').onclick=()=>{
+
+graph.addEventListener('pointerover',e=>{if(!selected&&e.pointerType==='mouse')hover(e.target.closest('[data-id]')?.dataset.id)});
+graph.addEventListener('pointerleave',()=>hover(selected));
+graph.addEventListener('click',e=>select(e.target.closest('[data-id]')?.dataset.id||''));
+graph.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
+graph.addEventListener('touchend',e=>{
+ if(!touch||e.changedTouches.length!==1||scene===3&&small.matches)return;
+ const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
+ touch=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)switchTo(scene+(dx<0?1:-1));
+},{passive:true});
+function save(){
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
  a.href=url;a.download='01_유동포동_지식그래프.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
-};
+}
 async function full(){
  try{
   if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(document.documentElement.webkitRequestFullscreen)document.documentElement.webkitRequestFullscreen();
- }catch{$('#full span').textContent='F11 전체 화면'}
+ }catch{}
 }
-if(!document.documentElement.requestFullscreen&&!document.documentElement.webkitRequestFullscreen)$('#full').style.display='none';
-$('#full').onclick=full;
-document.addEventListener('fullscreenchange',()=>{$('#full span').textContent=document.fullscreenElement?'전체 화면 종료':'전체 화면'});
+graph.addEventListener('dblclick',full);
 document.addEventListener('keydown',e=>{
- if(dialog.open||e.ctrlKey||e.altKey||e.metaKey)return;
- if(['Enter',' '].includes(e.key)&&e.target.matches('g[data-id]')){e.preventDefault();details(e.target.dataset.id);return}
- if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();switchTo(scene+(e.key==='ArrowRight'?1:-1));return}
- if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();switchTo(scene+1)}
+ if(e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='Enter'&&e.target.matches('g[data-id]')){e.preventDefault();select(e.target.dataset.id);return}
+ if(['ArrowRight','ArrowLeft',' ','PageUp','PageDown'].includes(e.key)){e.preventDefault();switchTo(scene+(['ArrowLeft','PageUp'].includes(e.key)?-1:1));return}
  if(e.key.toLowerCase()==='f')full();
+ if(e.key.toLowerCase()==='j')save();
+ if(e.key==='Escape')select('');
  if(/^[1-4]$/.test(e.key))switchTo(Number(e.key)-1);
 });
-addEventListener('hashchange',()=>{scene=Math.max(0,tags.indexOf(location.hash.slice(1)));draw()});
-small.addEventListener('change',draw);
-scene=Math.max(0,tags.indexOf(location.hash.slice(1)));draw();
+addEventListener('hashchange',fromUrl);
+small.addEventListener('change',draw);fromUrl();
 })();</script>
 </body>
 </html>
