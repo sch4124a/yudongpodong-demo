@@ -1,0 +1,2219 @@
+<!doctype html>
+<html lang="ko" data-release="6d49fd447f">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LanB74613/yc4GE4wDWtAAFHrYEaQFY69a2MgFxjxOU='; style-src 'unsafe-inline'; font-src 'self' data:; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>누리봄테크 지식그래프 | 유동포동 PLUS BLUE</title>
+<link rel="icon" href="data:,">
+<style>@font-face{font-family:PB;src:url("PretendardVariable-9599f12fd4.woff2") format("woff2");font-weight:100 950;font-display:swap}
+:root{color-scheme:dark;--bg:#09182d;--ink:#f7fbff;--sub:#bccee4;--teal:#66ebd4;--gold:#ffcc73;--rule:#284461;--base:min(1vw,1.77vh)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 51% 33%,#102949 0,transparent 65%),var(--bg);color:var(--ink);font-family:PB,'Malgun Gothic',sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;min-height:100vh;display:grid;place-items:center}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none;touch-action:manipulation}
+button{font-weight:600;padding:0}
+button:focus-visible,a:focus-visible,.stage:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+button:hover,a:hover{color:var(--teal)}
+main{width:min(100%,185vh);height:100vh;height:100dvh;min-height:475px;padding:0 3.35%;display:flex;flex-direction:column;overflow:hidden}
+header,.brand,.actions,nav,footer,.intro,#totals,.firm,.row,#modes{display:flex;align-items:center}
+header{border-bottom:1px solid var(--rule);height:8.5%;min-height:44px;gap:calc(2.2 * var(--base));flex-shrink:0}
+.brand{gap:calc(.78 * var(--base));font-size:calc(1.48 * var(--base));white-space:nowrap;letter-spacing:-.4px}
+.brand svg{width:calc(2.28 * var(--base))}
+.brand b{font-weight:820;letter-spacing:.015em}
+.brand span{color:var(--teal);font-weight:650}
+.firm{gap:.85em;font-size:calc(1.16 * var(--base));color:var(--sub);font-weight:600;border-left:1px solid #45617a;padding-left:calc(2 * var(--base))}
+.firm span{font-weight:450}
+.actions{margin-left:auto;gap:10px}
+.actions button{display:flex;align-items:center;gap:7px;padding:.47em .8em;border:1px solid #496078;border-radius:8px;font-size:clamp(12px,calc(1.05 * var(--base)),22px);color:#e3edfc;white-space:nowrap}
+.actions button:hover{background:#1e3a58}
+.actions button svg{width:1.15em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round}
+#slide{flex:1;display:grid;min-height:0;grid-template-rows:20.5% 1fr 12%}
+.intro{justify-content:space-between;gap:1em}
+h1,h2,h3,p{margin:0;letter-spacing:-.035em}
+h1{font-size:calc(2.75 * var(--base));font-weight:740;line-height:1.2}
+h1 em{font-style:normal;color:var(--teal)}
+#description{font-size:calc(1.36 * var(--base));line-height:1.4;color:var(--sub);margin-top:.48em}
+#totals{gap:calc(1.5 * var(--base));align-self:center}
+#totals span{display:flex;flex-direction:column;font-size:calc(1 * var(--base));text-align:center;color:var(--sub);min-width:3.2em;font-weight:550}
+#totals b{font-size:2.1em;font-weight:710;color:var(--ink);margin-top:.12em}
+#totals span:last-child b{color:var(--teal)}
+.stage{min-height:0;position:relative;border:1px solid #244361;border-radius:16px;overflow:hidden;background:radial-gradient(#6387ae24 .9px,transparent 1.2px) center/20px 20px,linear-gradient(115deg,#0e2541b0,#0a1b30d9)}
+#graph{display:block;width:100%;height:100%}
+#graph text{font-family:PB,'Malgun Gothic',sans-serif;letter-spacing:-.02em;user-select:none;pointer-events:none}
+.node{cursor:pointer;outline:none}
+.node .surface,.map-node{transition:opacity .16s,stroke .16s,fill .16s}
+.node:is(:hover,:focus-visible) .surface{stroke:#fff;stroke-width:3;filter:drop-shadow(0 0 7px #7ce8fa45)}
+.edge{pointer-events:none}
+#graph .dim{opacity:.19}
+#graph .lit{opacity:1;stroke:#a9f9f1;stroke-width:2.8}
+#finding{display:flex;align-items:center;justify-content:center;gap:.8em;font-size:calc(1.55 * var(--base));font-weight:540;letter-spacing:-.02em}
+#finding b{color:var(--gold);font-weight:720}
+#finding i,footer i{font-style:normal;color:#6a8cb1}
+#finding strong{color:var(--teal);font-weight:700}
+#finding button{padding:.33em .75em;font-size:.8em;border:1px solid #4d7398;color:#d8edff;border-radius:22px}
+#finding button:hover{background:#204266}
+#finding .swatch{display:inline-flex;align-items:center;gap:6px;font-size:.82em;font-weight:580}
+.swatch:before{content:"";width:.65em;height:.65em;border-radius:50%;background:var(--c)}
+nav{justify-content:center;gap:calc(1.45 * var(--base));height:8.7%;border-top:1px solid var(--rule);flex-shrink:0;min-height:45px}
+#modes{gap:.5em}
+#modes button,.arrow{font-size:calc(1.25 * var(--base));font-weight:580;letter-spacing:-.02em;color:var(--sub);padding:.58em 1.28em;border-radius:9px;white-space:nowrap}
+#modes button i{font:inherit;font-weight:700;margin-right:.6em;color:#91aacf}
+#modes button[aria-pressed=true]{background:#dffaf6;color:#093235;font-weight:750}
+#modes button[aria-pressed=true] i{color:#127665}
+#modes button:hover:not([aria-pressed=true]),.arrow:hover{background:#213e5e}
+.arrow{font-size:calc(1.8 * var(--base));padding:.12em .46em;border:1px solid #46607d}
+footer{height:4.5%;min-height:23px;justify-content:space-between;color:#afc3db;font-size:calc(.95 * var(--base));font-weight:480}
+footer i{padding:0 4px}footer a{color:#9dddf7}
+dialog{margin:0 0 0 auto;padding:0;min-height:100dvh;height:100dvh;width:min(490px,95vw);max-width:100vw;max-height:100dvh;background:#10253d;color:var(--ink);border:0;border-left:1px solid #476584;box-shadow:-20px 0 50px #0004}
+dialog::backdrop{background:#020c1db8}
+.drawer{padding:22px clamp(18px,2vw,30px) 50px}
+.row{gap:12px}.row span,#back{color:var(--teal);font-size:16px;font-weight:650}
+#exit{font-size:33px;line-height:1;margin-left:auto;min-width:42px;height:42px;border:1px solid #577088;border-radius:8px}
+h2{font-size:30px;line-height:1.26;margin:18px 0}
+h3{font-size:21px;margin:30px 0 12px}
+#attributes p{font-size:19px;color:var(--gold);line-height:1.5}
+dl{margin:14px 0;display:grid;grid-template-columns:110px 1fr;line-height:1.5;font-size:16px}
+dt,dd{padding:8px 0;border-bottom:1px solid #2f4862;margin:0;overflow-wrap:anywhere}dt{color:#a6bdd8}dd{font-weight:520}
+#links button{display:flex;align-items:center;text-align:left;padding:13px 12px;gap:10px;border-radius:8px;background:#1a3857;width:100%;margin:7px 0;line-height:1.4}
+#links button:hover{background:#245276}#links small{color:#93def3;min-width:94px;font-size:14px}#links button span{flex:1}
+@media (max-aspect-ratio: 4/3) {
+ main{width:100%;height:min(100dvh,84vw);min-height:540px}header{height:10%}
+ .intro h1{font-size:3.4vw}#description{font-size:1.7vw}#totals span{font-size:1.23vw}
+ .firm,.brand,footer,#modes button{font-size:1.55vw}.brand b{font-size:1.8vw}.arrow{font-size:2.6vw}#finding{font-size:1.8vw}
+}
+@media (max-width:700px) and (orientation:portrait) {
+ body{display:block}
+ main{height:auto;min-height:100dvh;overflow:visible;padding:0 14px}
+ header{height:60px}.firm{display:none}.brand{gap:6px;font-size:14px}.brand b{font-size:15px}.brand svg{width:23px}.actions{gap:5px}.actions button{padding:6px 7px;font-size:12px}#full span{display:none}
+ #slide{display:block}.intro{display:block;padding:19px 0 12px}h1,.intro h1{font-size:24px;line-height:1.3}#description{font-size:15px;line-height:1.4;margin-top:8px}
+ #totals{display:none}.stage{height:auto;overflow:auto}.stage #graph{width:100%;height:auto}
+ #finding{font-size:15px;line-height:1.5;padding:14px 0;flex-wrap:wrap;gap:6px 10px}
+ #finding i{display:none}#finding .swatch{font-size:13px}
+ nav{position:sticky;bottom:0;padding:8px 0;background:var(--bg);z-index:1;height:auto;min-height:52px}
+ #modes{width:100%;gap:3px;justify-content:space-between}#modes button{font-size:13px;padding:10px 6px;flex:1}
+ #modes i,.hint,.arrow{display:none}footer{height:38px;font-size:11px}
+ .all .stage #graph{width:1080px}
+}
+@media (orientation:landscape) and (max-height:480px){main{min-height:0}header{min-height:30px}nav{min-height:30px}footer{min-height:13px}.actions button{font-size:10px;padding:3px 6px}.stage{border-radius:9px}.brand svg{height:25px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 40 40" width="39" height="39" aria-hidden="true"><path d="M9 20 30 8M9 20l21 12M30 8v24" fill="none" stroke="#8cdafa" stroke-width="2.4"/><circle cx="9" cy="20" r="7" fill="#55e1d0"/><circle cx="30" cy="8" r="5.5" fill="#94b8ff"/><circle cx="30" cy="32" r="5.5" fill="#fff"/></svg><b>PLUS BLUE</b><span>지식그래프</span></div>
+ <div class="firm">누리봄테크<span>2026년 기한연장</span></div>
+ <div class="actions"><button id="save" title="지식그래프 JSON 저장"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>JSON</button><button id="full" title="전체 화면 (F)"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg><span>전체 화면</span></button></div>
+</header>
+<section id="slide" aria-live="polite">
+ <div class="intro"><div><h1 id="question"></h1><p id="description"></p></div><div id="totals"></div></div>
+ <div class="stage" tabindex="0" aria-label="지식그래프. 개체를 선택하면 상세 정보가 열립니다."><svg id="graph" viewBox="0 0 1440 472" role="group" aria-label="누리봄테크 지식그래프"></svg></div>
+ <div id="finding"></div>
+</section>
+<nav aria-label="지식그래프 보기"><button id="prev" class="arrow" aria-label="이전 보기">←</button><div id="modes"></div><button id="next" class="arrow" aria-label="다음 보기">→</button></nav>
+<footer><span>유동포동 <i>·</i> 가상 기업 시연 <i>·</i> 2026. 12. 18.</span><span class="hint">항목을 눌러 근거 확인 <i>·</i> ← → 화면 이동 <i>·</i> F 전체 화면</span><a href="./staff.html?v=6d49fd447f#change/change" rel="noopener" target="_blank">직원 화면 열기 ↗</a></footer>
+</main>
+<dialog id="detail" aria-labelledby="detail-title"><div class="drawer">
+ <div class="row"><button id="back" hidden>← 이전 항목</button><span id="kind"></span><button id="exit" aria-label="상세 닫기">×</button></div>
+ <h2 id="detail-title"></h2><div id="attributes"></div><h3 id="count"></h3><div id="links"></div></div>
+</dialog>
+<script id="data" type="application/json">{
+  "nodes": [
+    {
+      "id": "company:012345678",
+      "type": "기업",
+      "name": "누리봄테크",
+      "attributes": {
+        "KC번호": "012345678",
+        "기업형태": "법인"
+      }
+    },
+    {
+      "id": "case:SB-2024-000123",
+      "type": "보증",
+      "name": "SB-2024-000123",
+      "attributes": {
+        "최초보증일": "2024-12-30",
+        "보증잔액": "290,000,000원",
+        "보증기한": "2026-12-30",
+        "취급은행": "가온은행 시화지점"
+      }
+    },
+    {
+      "id": "event:e1",
+      "type": "사건",
+      "name": "신규보증 3억 원",
+      "attributes": {
+        "사건ID": "e1",
+        "종류": "신규보증",
+        "시작일": "2024-12-09",
+        "종료일": "2024-12-30",
+        "상태": "완료"
+      }
+    },
+    {
+      "id": "event:e2",
+      "type": "사건",
+      "name": "대출 3억 7,500만 원 실행 확인",
+      "attributes": {
+        "사건ID": "e2",
+        "종류": "대출 실행",
+        "시작일": "2024-12-30",
+        "종료일": "2024-12-31",
+        "상태": "완료"
+      }
+    },
+    {
+      "id": "event:e3",
+      "type": "사건",
+      "name": "2024년 재무제표 접수",
+      "attributes": {
+        "사건ID": "e3",
+        "종류": "결산자료",
+        "시작일": "2025-04-18",
+        "종료일": "2025-04-18",
+        "상태": "완료"
+      }
+    },
+    {
+      "id": "event:e4",
+      "type": "사건",
+      "name": "자금사용 점검",
+      "attributes": {
+        "사건ID": "e4",
+        "종류": "사후관리",
+        "시작일": "2025-07-02",
+        "종료일": "2025-07-15",
+        "상태": "완료"
+      }
+    },
+    {
+      "id": "event:e5",
+      "type": "사건",
+      "name": "사업장 이전",
+      "attributes": {
+        "사건ID": "e5",
+        "종류": "변경 통지",
+        "시작일": "2025-09-08",
+        "종료일": "2025-09-12",
+        "상태": "완료"
+      }
+    },
+    {
+      "id": "event:e6",
+      "type": "사건",
+      "name": "2025년 기한연장",
+      "attributes": {
+        "사건ID": "e6",
+        "종류": "기한연장",
+        "시작일": "2025-12-10",
+        "종료일": "2025-12-30",
+        "상태": "완료"
+      }
+    },
+    {
+      "id": "event:e7",
+      "type": "사건",
+      "name": "2025년 재무제표 접수",
+      "attributes": {
+        "사건ID": "e7",
+        "종류": "결산자료",
+        "시작일": "2026-04-22",
+        "종료일": "2026-04-22",
+        "상태": "완료"
+      }
+    },
+    {
+      "id": "event:e8",
+      "type": "사건",
+      "name": "중점관리 현장 확인",
+      "attributes": {
+        "사건ID": "e8",
+        "종류": "사후관리",
+        "시작일": "2026-06-18",
+        "종료일": "2026-06-19",
+        "상태": "완료"
+      }
+    },
+    {
+      "id": "event:e9",
+      "type": "사건",
+      "name": "단기연체 발생과 해제",
+      "attributes": {
+        "사건ID": "e9",
+        "종류": "신용변동",
+        "시작일": "2026-08-11",
+        "종료일": "2026-08-14",
+        "상태": "완료"
+      }
+    },
+    {
+      "id": "event:e10",
+      "type": "사건",
+      "name": "2026년 기한연장",
+      "attributes": {
+        "사건ID": "e10",
+        "종류": "기한연장",
+        "시작일": "2026-11-30",
+        "상태": "진행 중"
+      }
+    },
+    {
+      "id": "D01",
+      "type": "서류·기록",
+      "name": "신용보증신청서",
+      "attributes": {
+        "문서ID": "D01",
+        "서류명": "신용보증신청서",
+        "접수번호": "241209094101",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e1",
+        "역할": "근거",
+        "수집경로": "고객등록",
+        "기준일": "2024-12-09",
+        "등록일시": "2024-12-09 09:41",
+        "날짜차이": "0일",
+        "면수": 2,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "보증신청서"
+      }
+    },
+    {
+      "id": "D02",
+      "type": "서류·기록",
+      "name": "고객정보 활용 동의서",
+      "attributes": {
+        "문서ID": "D02",
+        "서류명": "고객정보 활용 동의서",
+        "접수번호": "241209094402",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e1",
+        "역할": "근거",
+        "수집경로": "고객등록",
+        "기준일": "2024-12-09",
+        "등록일시": "2024-12-09 09:44",
+        "날짜차이": "0일",
+        "면수": 3,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "정보 동의서"
+      }
+    },
+    {
+      "id": "D03",
+      "type": "서류·기록",
+      "name": "법인등기사항전부증명서",
+      "attributes": {
+        "문서ID": "D03",
+        "서류명": "법인등기사항전부증명서",
+        "접수번호": "241209100203",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e1",
+        "역할": "근거",
+        "수집경로": "등기 열람",
+        "기준일": "2024-12-09",
+        "등록일시": "2024-12-09 10:02",
+        "날짜차이": "0일",
+        "면수": 3,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "법인등기"
+      }
+    },
+    {
+      "id": "D04",
+      "type": "서류·기록",
+      "name": "사업자등록증명",
+      "attributes": {
+        "문서ID": "D04",
+        "서류명": "사업자등록증명",
+        "접수번호": "241209100204",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e1",
+        "역할": "근거",
+        "수집경로": "온라인 수집",
+        "기준일": "2024-12-09",
+        "등록일시": "2024-12-09 10:02",
+        "날짜차이": "0일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "사업자등록"
+      }
+    },
+    {
+      "id": "D06",
+      "type": "서류·기록",
+      "name": "재무제표 2023년",
+      "attributes": {
+        "문서ID": "D06",
+        "서류명": "재무제표 2023년",
+        "접수번호": "241209100306",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e1",
+        "역할": "근거",
+        "수집경로": "온라인 수집",
+        "기준일": "2023-12-31",
+        "등록일시": "2024-12-09 10:03",
+        "날짜차이": "344일",
+        "면수": 8,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "재무제표"
+      }
+    },
+    {
+      "id": "D07",
+      "type": "서류·기록",
+      "name": "부가가치세 과세표준증명 2024년 1기",
+      "attributes": {
+        "문서ID": "D07",
+        "서류명": "부가가치세 과세표준증명 2024년 1기",
+        "접수번호": "241209100307",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e1",
+        "역할": "근거",
+        "수집경로": "온라인 수집",
+        "기준일": "2024-06-30",
+        "등록일시": "2024-12-09 10:03",
+        "날짜차이": "162일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "부가세 매출"
+      }
+    },
+    {
+      "id": "D08",
+      "type": "서류·기록",
+      "name": "국세 납세증명서",
+      "attributes": {
+        "문서ID": "D08",
+        "서류명": "국세 납세증명서",
+        "접수번호": "241209100408",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e1",
+        "역할": "근거",
+        "수집경로": "행정정보 열람",
+        "기준일": "2024-12-09",
+        "등록일시": "2024-12-09 10:04",
+        "날짜차이": "0일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "납세증명"
+      }
+    },
+    {
+      "id": "D09",
+      "type": "서류·기록",
+      "name": "4대 사회보험료 완납증명",
+      "attributes": {
+        "문서ID": "D09",
+        "서류명": "4대 사회보험료 완납증명",
+        "접수번호": "241209100409",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e1",
+        "역할": "근거",
+        "수집경로": "행정정보 열람",
+        "기준일": "2024-12-09",
+        "등록일시": "2024-12-09 10:04",
+        "날짜차이": "0일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "보험료 완납"
+      }
+    },
+    {
+      "id": "D10",
+      "type": "서류·기록",
+      "name": "금융거래확인서",
+      "attributes": {
+        "문서ID": "D10",
+        "서류명": "금융거래확인서",
+        "접수번호": "241212111510",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e1",
+        "역할": "근거",
+        "수집경로": "E-Fax",
+        "기준일": "2024-12-10",
+        "등록일시": "2024-12-12 11:15",
+        "날짜차이": "2일",
+        "면수": 2,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "금융거래확인"
+      }
+    },
+    {
+      "id": "D11",
+      "type": "서류·기록",
+      "name": "임대차계약서",
+      "attributes": {
+        "문서ID": "D11",
+        "서류명": "임대차계약서",
+        "접수번호": "241212112011",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e1",
+        "역할": "근거",
+        "수집경로": "스캔",
+        "기준일": "2023-03-02",
+        "등록일시": "2024-12-12 11:20",
+        "날짜차이": "651일",
+        "면수": 4,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "임대차계약서"
+      }
+    },
+    {
+      "id": "D05",
+      "type": "서류·기록",
+      "name": "주주명부",
+      "attributes": {
+        "문서ID": "D05",
+        "서류명": "주주명부",
+        "접수번호": "241216142005",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e1",
+        "역할": "근거",
+        "수집경로": "고객등록",
+        "기준일": "2024-12-16",
+        "등록일시": "2024-12-16 14:20",
+        "날짜차이": "0일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "주주명부"
+      }
+    },
+    {
+      "id": "D12",
+      "type": "서류·기록",
+      "name": "신용조사서",
+      "attributes": {
+        "문서ID": "D12",
+        "서류명": "신용조사서",
+        "접수번호": "241220163012",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e1",
+        "역할": "판단",
+        "수집경로": "오아시스블루",
+        "기준일": "2024-12-18",
+        "등록일시": "2024-12-20 16:30",
+        "날짜차이": "2일",
+        "면수": 12,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "신용조사서"
+      }
+    },
+    {
+      "id": "D13",
+      "type": "서류·기록",
+      "name": "신용보증 심사서",
+      "attributes": {
+        "문서ID": "D13",
+        "서류명": "신용보증 심사서",
+        "접수번호": "241224110513",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e1",
+        "역할": "판단",
+        "수집경로": "오아시스블루",
+        "기준일": "2024-12-24",
+        "등록일시": "2024-12-24 11:05",
+        "날짜차이": "0일",
+        "면수": 9,
+        "내용표지": "심사서"
+      }
+    },
+    {
+      "id": "D14",
+      "type": "서류·기록",
+      "name": "신용보증약정서",
+      "attributes": {
+        "문서ID": "D14",
+        "서류명": "신용보증약정서",
+        "접수번호": "241230093214",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e1",
+        "역할": "결과",
+        "수집경로": "전자약정",
+        "기준일": "2024-12-30",
+        "등록일시": "2024-12-30 09:32",
+        "날짜차이": "0일",
+        "면수": 6,
+        "내용표지": "보증약정서"
+      }
+    },
+    {
+      "id": "D15",
+      "type": "서류·기록",
+      "name": "책임경영 이행 약정서",
+      "attributes": {
+        "문서ID": "D15",
+        "서류명": "책임경영 이행 약정서",
+        "접수번호": "241230093315",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e1",
+        "역할": "결과",
+        "수집경로": "전자약정",
+        "기준일": "2024-12-30",
+        "등록일시": "2024-12-30 09:33",
+        "날짜차이": "0일",
+        "면수": 4,
+        "내용표지": "책임경영약정"
+      }
+    },
+    {
+      "id": "D16",
+      "type": "서류·기록",
+      "name": "보증 해지 계획서",
+      "attributes": {
+        "문서ID": "D16",
+        "서류명": "보증 해지 계획서",
+        "접수번호": "241230093316",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e1",
+        "역할": "결과",
+        "수집경로": "전자약정",
+        "기준일": "2024-12-30",
+        "등록일시": "2024-12-30 09:33",
+        "날짜차이": "0일",
+        "면수": 1,
+        "내용표지": "해지계획서"
+      }
+    },
+    {
+      "id": "D17",
+      "type": "서류·기록",
+      "name": "신용보증서",
+      "attributes": {
+        "문서ID": "D17",
+        "서류명": "신용보증서",
+        "접수번호": "241230111017",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e1",
+        "역할": "결과",
+        "수집경로": "오아시스블루",
+        "기준일": "2024-12-30",
+        "등록일시": "2024-12-30 11:10",
+        "날짜차이": "0일",
+        "면수": 2,
+        "내용표지": "신용보증서"
+      }
+    },
+    {
+      "id": "D18",
+      "type": "서류·기록",
+      "name": "대출실행 통지 내역",
+      "attributes": {
+        "문서ID": "D18",
+        "서류명": "대출실행 통지 내역",
+        "접수번호": "241231085018",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e2",
+        "역할": "결과",
+        "수집경로": "외부기관 수신",
+        "기준일": "2024-12-30",
+        "등록일시": "2024-12-31 08:50",
+        "날짜차이": "1일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "대출실행 통지"
+      }
+    },
+    {
+      "id": "D19",
+      "type": "서류·기록",
+      "name": "재무제표 2024년",
+      "attributes": {
+        "문서ID": "D19",
+        "서류명": "재무제표 2024년",
+        "접수번호": "250418130219",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e3",
+        "역할": "근거",
+        "수집경로": "온라인 수집",
+        "기준일": "2024-12-31",
+        "등록일시": "2025-04-18 13:02",
+        "날짜차이": "108일",
+        "면수": 8,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "재무제표"
+      }
+    },
+    {
+      "id": "D21",
+      "type": "서류·기록",
+      "name": "전용계좌 거래내역 6개월",
+      "attributes": {
+        "문서ID": "D21",
+        "서류명": "전용계좌 거래내역 6개월",
+        "접수번호": "250702090021",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e4",
+        "역할": "근거",
+        "수집경로": "외부기관 수신",
+        "기준일": "2025-06-30",
+        "등록일시": "2025-07-02 09:00",
+        "날짜차이": "2일",
+        "면수": 9,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "계좌 거래내역"
+      }
+    },
+    {
+      "id": "D20",
+      "type": "서류·기록",
+      "name": "자금사용내역서",
+      "attributes": {
+        "문서ID": "D20",
+        "서류명": "자금사용내역서",
+        "접수번호": "250708101120",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e4",
+        "역할": "근거",
+        "수집경로": "이메일",
+        "기준일": "2025-06-30",
+        "등록일시": "2025-07-08 10:11",
+        "날짜차이": "8일",
+        "면수": 2,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "자금사용내역"
+      }
+    },
+    {
+      "id": "D22",
+      "type": "서류·기록",
+      "name": "사후관리 기록표 (책임경영 이행점검)",
+      "attributes": {
+        "문서ID": "D22",
+        "서류명": "사후관리 기록표 (책임경영 이행점검)",
+        "접수번호": "250715172022",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e4",
+        "역할": "판단",
+        "수집경로": "오아시스블루",
+        "기준일": "2025-07-15",
+        "등록일시": "2025-07-15 17:20",
+        "날짜차이": "0일",
+        "면수": 2,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "사후관리표"
+      }
+    },
+    {
+      "id": "D23",
+      "type": "서류·기록",
+      "name": "사업장 변경 통지서",
+      "attributes": {
+        "문서ID": "D23",
+        "서류명": "사업장 변경 통지서",
+        "접수번호": "250910154023",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e5",
+        "역할": "근거",
+        "수집경로": "이메일",
+        "기준일": "2025-09-08",
+        "등록일시": "2025-09-10 15:40",
+        "날짜차이": "2일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "이전 통지서"
+      }
+    },
+    {
+      "id": "D24",
+      "type": "서류·기록",
+      "name": "임대차계약서 (새 사업장)",
+      "attributes": {
+        "문서ID": "D24",
+        "서류명": "임대차계약서 (새 사업장)",
+        "접수번호": "250910154224",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e5",
+        "역할": "근거",
+        "수집경로": "이메일",
+        "기준일": "2025-08-25",
+        "등록일시": "2025-09-10 15:42",
+        "날짜차이": "16일",
+        "면수": 4,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "임대차계약서"
+      }
+    },
+    {
+      "id": "D25",
+      "type": "서류·기록",
+      "name": "사업자등록증명 (정정 후)",
+      "attributes": {
+        "문서ID": "D25",
+        "서류명": "사업자등록증명 (정정 후)",
+        "접수번호": "250912093025",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e5",
+        "역할": "결과",
+        "수집경로": "온라인 수집",
+        "기준일": "2025-09-11",
+        "등록일시": "2025-09-12 09:30",
+        "날짜차이": "1일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "사업자등록"
+      }
+    },
+    {
+      "id": "D26",
+      "type": "서류·기록",
+      "name": "조건변경 신청서",
+      "attributes": {
+        "문서ID": "D26",
+        "서류명": "조건변경 신청서",
+        "접수번호": "251210100826",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e6",
+        "역할": "근거",
+        "수집경로": "고객등록",
+        "기준일": "2025-12-10",
+        "등록일시": "2025-12-10 10:08",
+        "날짜차이": "0일",
+        "면수": 2,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "변경신청서"
+      }
+    },
+    {
+      "id": "D27",
+      "type": "서류·기록",
+      "name": "법인등기사항전부증명서",
+      "attributes": {
+        "문서ID": "D27",
+        "서류명": "법인등기사항전부증명서",
+        "접수번호": "251210102027",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e6",
+        "역할": "근거",
+        "수집경로": "등기 열람",
+        "기준일": "2025-12-10",
+        "등록일시": "2025-12-10 10:20",
+        "날짜차이": "0일",
+        "유효기간": "2026-12-10",
+        "면수": 3,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "법인등기"
+      }
+    },
+    {
+      "id": "D29",
+      "type": "서류·기록",
+      "name": "부가가치세 과세표준증명 2025년 1기",
+      "attributes": {
+        "문서ID": "D29",
+        "서류명": "부가가치세 과세표준증명 2025년 1기",
+        "접수번호": "251210102029",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e6",
+        "역할": "근거",
+        "수집경로": "온라인 수집",
+        "기준일": "2025-06-30",
+        "등록일시": "2025-12-10 10:20",
+        "날짜차이": "163일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "부가세 매출"
+      }
+    },
+    {
+      "id": "D28",
+      "type": "서류·기록",
+      "name": "주주명부",
+      "attributes": {
+        "문서ID": "D28",
+        "서류명": "주주명부",
+        "접수번호": "251210103128",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e6",
+        "역할": "근거",
+        "수집경로": "고객등록",
+        "기준일": "2024-12-16",
+        "등록일시": "2025-12-10 10:31",
+        "날짜차이": "359일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "주주명부"
+      }
+    },
+    {
+      "id": "D30",
+      "type": "서류·기록",
+      "name": "대출 일부상환 확인서",
+      "attributes": {
+        "문서ID": "D30",
+        "서류명": "대출 일부상환 확인서",
+        "접수번호": "251229140530",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e6",
+        "역할": "근거",
+        "수집경로": "외부기관 수신",
+        "기준일": "2025-12-29",
+        "등록일시": "2025-12-29 14:05",
+        "날짜차이": "0일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "상환 확인서"
+      }
+    },
+    {
+      "id": "D32",
+      "type": "서류·기록",
+      "name": "보증료 영수증",
+      "attributes": {
+        "문서ID": "D32",
+        "서류명": "보증료 영수증",
+        "접수번호": "251230110232",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e6",
+        "역할": "결과",
+        "수집경로": "오아시스블루",
+        "기준일": "2025-12-30",
+        "등록일시": "2025-12-30 11:02",
+        "날짜차이": "0일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "보증료 영수증"
+      }
+    },
+    {
+      "id": "D31",
+      "type": "서류·기록",
+      "name": "조건변경통지서",
+      "attributes": {
+        "문서ID": "D31",
+        "서류명": "조건변경통지서",
+        "접수번호": "251230112531",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e6",
+        "역할": "결과",
+        "수집경로": "오아시스블루",
+        "기준일": "2025-12-30",
+        "등록일시": "2025-12-30 11:25",
+        "날짜차이": "0일",
+        "면수": 1,
+        "내용표지": "변경통지서"
+      }
+    },
+    {
+      "id": "D33",
+      "type": "서류·기록",
+      "name": "재무제표 2025년",
+      "attributes": {
+        "문서ID": "D33",
+        "서류명": "재무제표 2025년",
+        "접수번호": "260422104033",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e7",
+        "역할": "근거",
+        "수집경로": "온라인 수집",
+        "기준일": "2025-12-31",
+        "등록일시": "2026-04-22 10:40",
+        "날짜차이": "112일",
+        "면수": 8,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "재무제표",
+        "재사용": "예"
+      }
+    },
+    {
+      "id": "D36",
+      "type": "서류·기록",
+      "name": "현장 사진",
+      "attributes": {
+        "문서ID": "D36",
+        "서류명": "현장 사진",
+        "접수번호": "260618143336",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e8",
+        "역할": "근거",
+        "수집경로": "사용자 PC",
+        "기준일": "2026-06-18",
+        "등록일시": "2026-06-18 14:33",
+        "날짜차이": "0일",
+        "면수": 3,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "현장 사진"
+      }
+    },
+    {
+      "id": "D34",
+      "type": "서류·기록",
+      "name": "신용조사서",
+      "attributes": {
+        "문서ID": "D34",
+        "서류명": "신용조사서",
+        "접수번호": "260619151034",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e8",
+        "역할": "판단",
+        "수집경로": "오아시스블루",
+        "기준일": "2026-06-18",
+        "등록일시": "2026-06-19 15:10",
+        "날짜차이": "1일",
+        "면수": 12,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "신용조사서"
+      }
+    },
+    {
+      "id": "D35",
+      "type": "서류·기록",
+      "name": "사후관리 기록표 (중점관리 현장 확인)",
+      "attributes": {
+        "문서ID": "D35",
+        "서류명": "사후관리 기록표 (중점관리 현장 확인)",
+        "접수번호": "260619174535",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e8",
+        "역할": "판단",
+        "수집경로": "오아시스블루",
+        "기준일": "2026-06-18",
+        "등록일시": "2026-06-19 17:45",
+        "날짜차이": "1일",
+        "면수": 2,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "사후관리표"
+      }
+    },
+    {
+      "id": "D37",
+      "type": "서류·기록",
+      "name": "채무관계자 신용변동 통보문 (발생)",
+      "attributes": {
+        "문서ID": "D37",
+        "서류명": "채무관계자 신용변동 통보문 (발생)",
+        "접수번호": "260812083037",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e9",
+        "역할": "근거",
+        "수집경로": "오아시스블루",
+        "기준일": "2026-08-11",
+        "등록일시": "2026-08-12 08:30",
+        "날짜차이": "1일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "연체 통보문"
+      }
+    },
+    {
+      "id": "D38",
+      "type": "서류·기록",
+      "name": "통화 기록",
+      "attributes": {
+        "문서ID": "D38",
+        "서류명": "통화 기록",
+        "접수번호": "260812100538",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e9",
+        "역할": "근거",
+        "수집경로": "오아시스블루",
+        "기준일": "2026-08-12",
+        "등록일시": "2026-08-12 10:05",
+        "날짜차이": "0일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "통화 기록"
+      }
+    },
+    {
+      "id": "D39",
+      "type": "서류·기록",
+      "name": "채무관계자 신용변동 통보문 (해제)",
+      "attributes": {
+        "문서ID": "D39",
+        "서류명": "채무관계자 신용변동 통보문 (해제)",
+        "접수번호": "260814083039",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e9",
+        "역할": "결과",
+        "수집경로": "오아시스블루",
+        "기준일": "2026-08-13",
+        "등록일시": "2026-08-14 08:30",
+        "날짜차이": "1일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "해제 통보문"
+      }
+    },
+    {
+      "id": "D40",
+      "type": "서류·기록",
+      "name": "기일도래 통지 발송내역",
+      "attributes": {
+        "문서ID": "D40",
+        "서류명": "기일도래 통지 발송내역",
+        "접수번호": "261130090040",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e10",
+        "역할": "근거",
+        "수집경로": "오아시스블루",
+        "기준일": "2026-11-30",
+        "등록일시": "2026-11-30 09:00",
+        "날짜차이": "0일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "기일 통지"
+      }
+    },
+    {
+      "id": "P001",
+      "type": "서류·기록",
+      "name": "금융거래확인서 회신 · 작성자",
+      "attributes": {
+        "문서ID": "P001",
+        "서류명": "금융거래확인서 회신 · 작성자",
+        "접수번호": "261215100001",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e10",
+        "역할": "근거",
+        "수집경로": "은행 회신",
+        "기준일": "2026-12-15",
+        "등록일시": "2026-12-15 10:00",
+        "날짜차이": "0일",
+        "면수": 1,
+        "편철폴더": "은행 회신",
+        "내용표지": "회신 작성자"
+      }
+    },
+    {
+      "id": "D41",
+      "type": "서류·기록",
+      "name": "조건변경 신청서 서명본",
+      "attributes": {
+        "문서ID": "D41",
+        "서류명": "조건변경 신청서 서명본",
+        "접수번호": "261218150341",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e10",
+        "역할": "근거",
+        "수집경로": "고객등록",
+        "기준일": "2026-12-18",
+        "등록일시": "2026-12-18 15:03",
+        "날짜차이": "0일",
+        "면수": 2,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "신청 서명본"
+      }
+    },
+    {
+      "id": "D42",
+      "type": "서류·기록",
+      "name": "부가가치세 과세표준증명 2026년 1기",
+      "attributes": {
+        "문서ID": "D42",
+        "서류명": "부가가치세 과세표준증명 2026년 1기",
+        "접수번호": "261218150342",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e10",
+        "역할": "근거",
+        "수집경로": "온라인 수집",
+        "기준일": "2026-06-30",
+        "등록일시": "2026-12-18 15:03",
+        "날짜차이": "171일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "부가세 매출"
+      }
+    },
+    {
+      "id": "D43",
+      "type": "서류·기록",
+      "name": "법인등기사항전부증명서",
+      "attributes": {
+        "문서ID": "D43",
+        "서류명": "법인등기사항전부증명서",
+        "접수번호": "261218150343",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e10",
+        "역할": "근거",
+        "수집경로": "등기 열람",
+        "기준일": "2026-12-18",
+        "등록일시": "2026-12-18 15:03",
+        "날짜차이": "0일",
+        "면수": 3,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "법인등기"
+      }
+    },
+    {
+      "id": "D44",
+      "type": "서류·기록",
+      "name": "주주명부",
+      "attributes": {
+        "문서ID": "D44",
+        "서류명": "주주명부",
+        "접수번호": "261218150344",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e10",
+        "역할": "근거",
+        "수집경로": "ON-Biz 직접 입력",
+        "기준일": "2026-12-18",
+        "등록일시": "2026-12-18 15:03",
+        "날짜차이": "0일",
+        "면수": 1,
+        "편철폴더": "기타 자료 수집",
+        "내용표지": "주주명부"
+      }
+    },
+    {
+      "id": "P002",
+      "type": "서류·기록",
+      "name": "사업자등록증명",
+      "attributes": {
+        "문서ID": "P002",
+        "서류명": "사업자등록증명",
+        "접수번호": "261218150302",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e10",
+        "역할": "근거",
+        "수집경로": "행정정보 열람",
+        "기준일": "2026-12-10",
+        "등록일시": "2026-12-18 15:03",
+        "날짜차이": "8일",
+        "면수": 1,
+        "편철폴더": "자동 수집·열람",
+        "내용표지": "사업자등록증명"
+      }
+    },
+    {
+      "id": "P003",
+      "type": "서류·기록",
+      "name": "고객정보 변경 이력",
+      "attributes": {
+        "문서ID": "P003",
+        "서류명": "고객정보 변경 이력",
+        "접수번호": "261218150303",
+        "KC번호": "012345678",
+        "보증번호": "SB-2024-000123",
+        "사건": "e10",
+        "역할": "근거",
+        "수집경로": "자료 대조",
+        "기준일": "2026-12-18",
+        "등록일시": "2026-12-18 15:03",
+        "날짜차이": "0일",
+        "면수": 1,
+        "편철폴더": "자동 수집·열람",
+        "내용표지": "고객정보 변경 이력"
+      }
+    },
+    {
+      "id": "task:59",
+      "type": "이어받을 일",
+      "name": "보증 해지 계획",
+      "attributes": {
+        "상태": "열림",
+        "다음": "상환 신청액 1,000만 원 확인",
+        "확인제안": "없음"
+      }
+    },
+    {
+      "id": "task:60",
+      "type": "이어받을 일",
+      "name": "하반기 현장 확인",
+      "attributes": {
+        "상태": "열림",
+        "다음": "12-31까지 방문 일정 확인",
+        "확인제안": "없음"
+      }
+    },
+    {
+      "id": "task:61",
+      "type": "이어받을 일",
+      "name": "증자 후 대표자 지분",
+      "attributes": {
+        "상태": "닫힘",
+        "다음": "새 주주명부 확인 완료",
+        "확인제안": "없음"
+      }
+    },
+    {
+      "id": "check:62",
+      "type": "확인사항",
+      "name": "연체 이력",
+      "attributes": {
+        "상태": "확인 전",
+        "자료원천": "은행 연체 내역",
+        "할일": "해제 여부와 현재 거래 상태 확인",
+        "사유": "연체 해제일 2026-08-13 · 해제 통지일 2026-08-14"
+      }
+    },
+    {
+      "id": "check:63",
+      "type": "확인사항",
+      "name": "대표자·주주 변동",
+      "attributes": {
+        "상태": "확인 전",
+        "자료원천": "등기·주주명부 대조표",
+        "할일": "실제 경영자와 지분 확인",
+        "사유": "증자 후 주주명부와 등기 대조"
+      }
+    },
+    {
+      "id": "check:64",
+      "type": "확인사항",
+      "name": "해지 계획 미달",
+      "attributes": {
+        "상태": "확인 전",
+        "자료원천": "보증 해지 계획서",
+        "할일": "부족액과 정리 시기 확인",
+        "사유": "누적 해지 1,000만 원 / 계획 6,000만 원 · 부족 5,000만 원"
+      }
+    },
+    {
+      "id": "check:65",
+      "type": "확인사항",
+      "name": "현장확인",
+      "attributes": {
+        "상태": "확인 전",
+        "자료원천": "현장 확인기록",
+        "할일": "방문일을 정하고 확인 결과 기록",
+        "사유": "하반기 정기 확인 기록 없음"
+      }
+    },
+    {
+      "id": "step:1",
+      "type": "업무 단계",
+      "name": "기일도래 통지 발송",
+      "attributes": {
+        "순서": 1,
+        "처리키": "due",
+        "업무구분": "접수 이력",
+        "처리일시": "2026-11-30 09:00"
+      }
+    },
+    {
+      "id": "actor:staff",
+      "type": "주체",
+      "name": "담당자",
+      "attributes": {
+        "구분": "staff"
+      }
+    },
+    {
+      "id": "step:2",
+      "type": "업무 단계",
+      "name": "금융거래확인서 회신 수신",
+      "attributes": {
+        "순서": 2,
+        "처리키": "bank-reply",
+        "업무구분": "접수 이력",
+        "처리일시": "2026-12-15 10:00"
+      }
+    },
+    {
+      "id": "actor:bank",
+      "type": "주체",
+      "name": "은행",
+      "attributes": {
+        "구분": "bank"
+      }
+    },
+    {
+      "id": "step:3",
+      "type": "업무 단계",
+      "name": "기한연장 신청",
+      "attributes": {
+        "순서": 3,
+        "처리키": "apply",
+        "업무구분": "client",
+        "처리일시": "2026-12-18 15:03"
+      }
+    },
+    {
+      "id": "actor:client",
+      "type": "주체",
+      "name": "고객",
+      "attributes": {
+        "구분": "client"
+      }
+    },
+    {
+      "id": "rule:follow",
+      "type": "근거 규정",
+      "name": "기한연장",
+      "attributes": {
+        "근거키": "follow",
+        "종류": "공개 안내",
+        "적용업무": "기한연장"
+      }
+    },
+    {
+      "id": "step:4",
+      "type": "업무 단계",
+      "name": "자료 자동 수집·열람",
+      "attributes": {
+        "순서": 4,
+        "처리키": "auto-read",
+        "업무구분": "collect",
+        "처리일시": "2026-12-18 15:03"
+      }
+    },
+    {
+      "id": "actor:system",
+      "type": "주체",
+      "name": "시스템",
+      "attributes": {
+        "구분": "system"
+      }
+    },
+    {
+      "id": "rule:collect",
+      "type": "근거 규정",
+      "name": "자료 수집",
+      "attributes": {
+        "근거키": "collect",
+        "종류": "공개 안내",
+        "적용업무": "자료 수집"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "subject": "company:012345678",
+      "relation": "보증",
+      "object": "case:SB-2024-000123"
+    },
+    {
+      "subject": "case:SB-2024-000123",
+      "relation": "사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "case:SB-2024-000123",
+      "relation": "사건",
+      "object": "event:e2"
+    },
+    {
+      "subject": "case:SB-2024-000123",
+      "relation": "사건",
+      "object": "event:e3"
+    },
+    {
+      "subject": "case:SB-2024-000123",
+      "relation": "사건",
+      "object": "event:e4"
+    },
+    {
+      "subject": "case:SB-2024-000123",
+      "relation": "사건",
+      "object": "event:e5"
+    },
+    {
+      "subject": "case:SB-2024-000123",
+      "relation": "사건",
+      "object": "event:e6"
+    },
+    {
+      "subject": "case:SB-2024-000123",
+      "relation": "사건",
+      "object": "event:e7"
+    },
+    {
+      "subject": "case:SB-2024-000123",
+      "relation": "사건",
+      "object": "event:e8"
+    },
+    {
+      "subject": "case:SB-2024-000123",
+      "relation": "사건",
+      "object": "event:e9"
+    },
+    {
+      "subject": "case:SB-2024-000123",
+      "relation": "사건",
+      "object": "event:e10"
+    },
+    {
+      "subject": "D01",
+      "relation": "편철 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "D02",
+      "relation": "편철 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "D03",
+      "relation": "편철 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "D04",
+      "relation": "편철 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "D06",
+      "relation": "편철 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "D07",
+      "relation": "편철 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "D08",
+      "relation": "편철 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "D09",
+      "relation": "편철 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "D10",
+      "relation": "편철 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "D11",
+      "relation": "편철 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "D05",
+      "relation": "편철 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "D12",
+      "relation": "편철 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "D13",
+      "relation": "편철 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "D14",
+      "relation": "편철 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "D15",
+      "relation": "편철 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "D16",
+      "relation": "편철 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "D17",
+      "relation": "편철 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "D18",
+      "relation": "편철 사건",
+      "object": "event:e2"
+    },
+    {
+      "subject": "D19",
+      "relation": "편철 사건",
+      "object": "event:e3"
+    },
+    {
+      "subject": "D21",
+      "relation": "편철 사건",
+      "object": "event:e4"
+    },
+    {
+      "subject": "D20",
+      "relation": "편철 사건",
+      "object": "event:e4"
+    },
+    {
+      "subject": "D22",
+      "relation": "편철 사건",
+      "object": "event:e4"
+    },
+    {
+      "subject": "D23",
+      "relation": "편철 사건",
+      "object": "event:e5"
+    },
+    {
+      "subject": "D24",
+      "relation": "편철 사건",
+      "object": "event:e5"
+    },
+    {
+      "subject": "D25",
+      "relation": "편철 사건",
+      "object": "event:e5"
+    },
+    {
+      "subject": "D26",
+      "relation": "편철 사건",
+      "object": "event:e6"
+    },
+    {
+      "subject": "D27",
+      "relation": "편철 사건",
+      "object": "event:e6"
+    },
+    {
+      "subject": "D29",
+      "relation": "편철 사건",
+      "object": "event:e6"
+    },
+    {
+      "subject": "D28",
+      "relation": "편철 사건",
+      "object": "event:e6"
+    },
+    {
+      "subject": "D30",
+      "relation": "편철 사건",
+      "object": "event:e6"
+    },
+    {
+      "subject": "D32",
+      "relation": "편철 사건",
+      "object": "event:e6"
+    },
+    {
+      "subject": "D31",
+      "relation": "편철 사건",
+      "object": "event:e6"
+    },
+    {
+      "subject": "D33",
+      "relation": "편철 사건",
+      "object": "event:e7"
+    },
+    {
+      "subject": "D36",
+      "relation": "편철 사건",
+      "object": "event:e8"
+    },
+    {
+      "subject": "D34",
+      "relation": "편철 사건",
+      "object": "event:e8"
+    },
+    {
+      "subject": "D35",
+      "relation": "편철 사건",
+      "object": "event:e8"
+    },
+    {
+      "subject": "D37",
+      "relation": "편철 사건",
+      "object": "event:e9"
+    },
+    {
+      "subject": "D38",
+      "relation": "편철 사건",
+      "object": "event:e9"
+    },
+    {
+      "subject": "D39",
+      "relation": "편철 사건",
+      "object": "event:e9"
+    },
+    {
+      "subject": "D40",
+      "relation": "편철 사건",
+      "object": "event:e10"
+    },
+    {
+      "subject": "P001",
+      "relation": "편철 사건",
+      "object": "event:e10"
+    },
+    {
+      "subject": "D41",
+      "relation": "편철 사건",
+      "object": "event:e10"
+    },
+    {
+      "subject": "D42",
+      "relation": "편철 사건",
+      "object": "event:e10"
+    },
+    {
+      "subject": "D43",
+      "relation": "편철 사건",
+      "object": "event:e10"
+    },
+    {
+      "subject": "D44",
+      "relation": "편철 사건",
+      "object": "event:e10"
+    },
+    {
+      "subject": "P002",
+      "relation": "편철 사건",
+      "object": "event:e10"
+    },
+    {
+      "subject": "P003",
+      "relation": "편철 사건",
+      "object": "event:e10"
+    },
+    {
+      "subject": "D43",
+      "relation": "이전 판",
+      "object": "D27"
+    },
+    {
+      "subject": "D44",
+      "relation": "이전 판",
+      "object": "D28"
+    },
+    {
+      "subject": "event:e10",
+      "relation": "필요 서류",
+      "object": "D41"
+    },
+    {
+      "subject": "event:e10",
+      "relation": "필요 서류",
+      "object": "D42"
+    },
+    {
+      "subject": "event:e10",
+      "relation": "필요 서류",
+      "object": "D33"
+    },
+    {
+      "subject": "event:e10",
+      "relation": "필요 서류",
+      "object": "D43"
+    },
+    {
+      "subject": "event:e10",
+      "relation": "필요 서류",
+      "object": "D44"
+    },
+    {
+      "subject": "task:59",
+      "relation": "시작 사건",
+      "object": "event:e1"
+    },
+    {
+      "subject": "task:59",
+      "relation": "근거 서류",
+      "object": "D15"
+    },
+    {
+      "subject": "task:59",
+      "relation": "근거 서류",
+      "object": "D16"
+    },
+    {
+      "subject": "task:59",
+      "relation": "근거 서류",
+      "object": "D31"
+    },
+    {
+      "subject": "task:59",
+      "relation": "근거 서류",
+      "object": "D41"
+    },
+    {
+      "subject": "task:60",
+      "relation": "시작 사건",
+      "object": "event:e6"
+    },
+    {
+      "subject": "task:60",
+      "relation": "근거 서류",
+      "object": "D35"
+    },
+    {
+      "subject": "task:61",
+      "relation": "시작 사건",
+      "object": "event:e6"
+    },
+    {
+      "subject": "task:61",
+      "relation": "근거 서류",
+      "object": "D15"
+    },
+    {
+      "subject": "task:61",
+      "relation": "근거 서류",
+      "object": "D27"
+    },
+    {
+      "subject": "task:61",
+      "relation": "근거 서류",
+      "object": "D28"
+    },
+    {
+      "subject": "task:61",
+      "relation": "근거 서류",
+      "object": "D44"
+    },
+    {
+      "subject": "check:62",
+      "relation": "근거 서류",
+      "object": "D39"
+    },
+    {
+      "subject": "check:63",
+      "relation": "근거 서류",
+      "object": "D27"
+    },
+    {
+      "subject": "check:63",
+      "relation": "근거 서류",
+      "object": "D28"
+    },
+    {
+      "subject": "check:63",
+      "relation": "근거 서류",
+      "object": "D43"
+    },
+    {
+      "subject": "check:63",
+      "relation": "근거 서류",
+      "object": "D44"
+    },
+    {
+      "subject": "check:64",
+      "relation": "근거 서류",
+      "object": "D16"
+    },
+    {
+      "subject": "check:64",
+      "relation": "근거 서류",
+      "object": "D31"
+    },
+    {
+      "subject": "check:65",
+      "relation": "근거 서류",
+      "object": "D35"
+    },
+    {
+      "subject": "event:e10",
+      "relation": "단계",
+      "object": "step:1"
+    },
+    {
+      "subject": "step:1",
+      "relation": "수행 주체",
+      "object": "actor:staff"
+    },
+    {
+      "subject": "step:1",
+      "relation": "생성",
+      "object": "D40"
+    },
+    {
+      "subject": "event:e10",
+      "relation": "단계",
+      "object": "step:2"
+    },
+    {
+      "subject": "step:1",
+      "relation": "다음",
+      "object": "step:2"
+    },
+    {
+      "subject": "step:2",
+      "relation": "수행 주체",
+      "object": "actor:bank"
+    },
+    {
+      "subject": "step:2",
+      "relation": "생성",
+      "object": "P001"
+    },
+    {
+      "subject": "event:e10",
+      "relation": "단계",
+      "object": "step:3"
+    },
+    {
+      "subject": "step:2",
+      "relation": "다음",
+      "object": "step:3"
+    },
+    {
+      "subject": "step:3",
+      "relation": "수행 주체",
+      "object": "actor:client"
+    },
+    {
+      "subject": "step:3",
+      "relation": "생성",
+      "object": "D41"
+    },
+    {
+      "subject": "step:3",
+      "relation": "생성",
+      "object": "D44"
+    },
+    {
+      "subject": "step:3",
+      "relation": "사용",
+      "object": "D40"
+    },
+    {
+      "subject": "step:3",
+      "relation": "근거 규정",
+      "object": "rule:follow"
+    },
+    {
+      "subject": "event:e10",
+      "relation": "단계",
+      "object": "step:4"
+    },
+    {
+      "subject": "step:3",
+      "relation": "다음",
+      "object": "step:4"
+    },
+    {
+      "subject": "step:4",
+      "relation": "수행 주체",
+      "object": "actor:system"
+    },
+    {
+      "subject": "step:4",
+      "relation": "생성",
+      "object": "P002"
+    },
+    {
+      "subject": "step:4",
+      "relation": "생성",
+      "object": "D43"
+    },
+    {
+      "subject": "step:4",
+      "relation": "생성",
+      "object": "P003"
+    },
+    {
+      "subject": "step:4",
+      "relation": "사용",
+      "object": "D42"
+    },
+    {
+      "subject": "step:4",
+      "relation": "사용",
+      "object": "D33"
+    },
+    {
+      "subject": "step:4",
+      "relation": "사용",
+      "object": "D41"
+    },
+    {
+      "subject": "step:4",
+      "relation": "근거 규정",
+      "object": "rule:collect"
+    }
+  ]
+}</script>
+<script>'use strict';
+(()=>{
+const $=s=>document.querySelector(s),raw=$('#data').textContent,{nodes,edges}=JSON.parse(raw),idmap=new Map(nodes.map(n=>[n.id,n]));
+const graph=$('#graph'),dialog=$('#detail'),small=matchMedia('(max-width:700px) and (orientation:portrait)');
+const by=who=>idmap.get(who),ofType=t=>nodes.filter(o=>o.type===t),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const out=(id,kind)=>edges.filter(e=>e.subject===id&&e.relation===kind).map(e=>e.object);
+const input=(id,kind)=>edges.filter(e=>e.object===id&&e.relation===kind).map(e=>e.subject);
+const names=['해지 계획','대표자 지분','업무 흐름','전체 관계망'],tags=['release','shares','workflow','network'];
+const teal='#61e9d3',sky='#98bfff',white='#f7fbff',grey='#bed3ec',gold='#ffd079',lilac='#c8adff';
+const facts={
+D15:'최초 보증금액의 10% 이상을 매년 해지합니다. 대표자의 지분 변동을 확인하는 근거이기도 합니다.',
+D16:'해지 계획은 매년 3,000만 원입니다. 2026년 말까지 누적 목표는 6,000만 원입니다.',
+D31:'지난해 보증금액은 3억 원에서 2억 9,000만 원으로 감소했습니다. 이미 해지한 보증은 1,000만 원입니다.',
+D41:'대출 상환 예정액은 1,000만 원입니다. 보증비율 80%를 적용한 보증 해지 예정액은 800만 원이며, 은행의 상환 확인이 남았습니다.',
+D27:'2025년 11월 신주 4,000주 발행을 등기했습니다. 증자 후 발행주식은 24,000주입니다.',
+D28:'증자 전 발행주식은 20,000주, 대표자 보유 주식은 14,000주로 지분율은 70%입니다.',
+D44:'다른 주주가 신주 4,000주를 인수해 보유량이 6,000주에서 10,000주로 늘었습니다. 대표자의 보유량은 14,000주로 그대로이며 지분은 58.3%입니다.',
+'task:59':'지난해 해지 실적과 오늘의 상환 신청을 구분합니다. 은행 회신으로 실제 상환액을 대조할 일이 남았습니다.',
+'task:61':'새 주주명부로 신주 4,000주의 인수 내역과 대표자 지분을 확인했습니다.'};
+let scene=0,trail=[],active='',anchor;
+const line=(x1,y1,x2,y2,c,w=2,extra='')=>`<path class="edge" d="M${x1} ${y1} L${x2} ${y2}" fill="none" stroke="${c}" stroke-width="${w}" ${extra}/>`;
+const path=(d,c,w=2,extra='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${extra}/>`;
+const label=(x,y,s,z,c=white,wt=600,align='middle')=>`<text x="${x}" y="${y}" fill="${c}" font-size="${z}" font-weight="${wt}" text-anchor="${align}">${esc(s)}</text>`;
+const box=(x,y,w,h,border,fill,r=14,sw=1.7)=>`<rect class="surface" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${border}" stroke-width="${sw}"/>`;
+const dot=(x,y,r,c,stroke='none',sw=1,cls='')=>`<circle class="${cls}" cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${stroke}" stroke-width="${sw}"/>`;
+const node=(id,html,cls='')=>`<g class="node ${cls}" role="button" tabindex="0" data-id="${esc(id)}" aria-label="${esc(by(id).type+' '+by(id).name)}"><title>${esc(by(id).name)}</title>${html}</g>`;
+function curve(x,y,x2,y2,color){
+ const h=(x2-x)*.53;
+ return path(`M${x} ${y} C${x+h} ${y} ${x2-h} ${y2} ${x2-7} ${y2}`,color,2.5)+`<path d="M${x2-11} ${y2-6}l11 6-11 6z" fill="${color}"/>`;
+}
+function paper(x,y,c){
+ return `<g transform="translate(${x},${y})" fill="none" stroke="${c}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M1 1h17l9 9v24H1zM18 2v9h8M7 18h14M7 24h10"/></g>`;
+}
+const dateStr=s=>String(s).replaceAll('-','.');
+const docNotes={
+ D15:['매년 최초 보증금액의 10% 이상 해지','대표자의 지분 변동을 확인할 근거'],
+ D16:['올해 말까지 누적 해지 목표 6,000만 원'],
+ D31:['작년에 해지한 보증액 1,000만 원'],
+ D41:['올해 갚겠다고 신청한 대출금 1,000만 원'],
+ D28:['증자 전 20,000주 중 대표자 14,000주'],
+ D27:['신주 4,000주 발행 · 총 24,000주'],
+ D44:['다른 주주가 신주 4,000주 인수']};
+const titleDoc=id=>id==='D28'?'증자 전 주주명부':id==='D44'?'새 주주명부':by(id).name;
+const eventName={'event:e1':'신규보증','event:e6':'2025년 기한연장','event:e10':'2026년 기한연장'};
+function focusGraph(shares,mobile) {
+ const tid=shares?'task:61':'task:59',task=by(tid),ids=out(tid,'근거 서류');
+ if(shares)ids.sort((a,b)=>['D15','D28','D27','D44'].indexOf(a)-['D15','D28','D27','D44'].indexOf(b));
+ const accent=shares?teal:gold,flag=shares?'지분 확인 완료':'은행 상환 확인 전';
+ const bag=new Map();let lines='',parts='';
+ if(mobile){
+   parts+=node(tid,box(19,15,352,79,accent,'#14314a',15,2)+label(195,46,task.name,22,white,760)+label(195,75,flag,16,accent));
+   ids.forEach((id,i)=>{
+    const yy=109+i*112,ev=out(id,'편철 사건')[0],color=i===3?accent:i===2?teal:sky;
+    const note=docNotes[id][shares?1:0]||docNotes[id][0];
+    lines+=line(24,94,24,yy+53,'#5982a7')+line(24,yy+53,42,yy+53,color)+dot(24,yy+53,4,color);
+    parts+=node(id,box(42,yy,330,99,color,'#112e4b',12)+label(57,yy+23,id,14,color,700,'start')+label(357,yy+23,eventName[ev],14,grey,520,'end')+label(57,yy+51,titleDoc(id),20,white,730,'start')+label(57,yy+79,note,15.1,color,600,'start'));
+   });
+   return lines+parts;
+ }
+ parts+=label(197,35,shares?'확인을 마친 일':'이어받을 일',20,grey,630)+label(729,35,'근거 서류  4건',20,grey,630)+label(1233,35,'서류가 속한 사건',20,grey,630);
+ const cy=250;
+ lines+=dot(197,cy,141,'none','#3b5676',1.1)+dot(197,cy,130,'none',accent+'3b',1.8);
+ parts+=node(tid,dot(197,cy,118,shares?'#0b433f':'#412f23',accent,2.6,'surface')+dot(197,cy-60,6,accent)+label(197,cy-15,shares?'증자 후':'보증 해지',30,white,740)+label(197,cy+22,shares?'대표자 지분':'계획',30,white,740)+label(197,cy+65,flag,18,accent,680));
+ ids.forEach((id,i)=>{
+   const ev=out(id,'편철 사건')[0],yy=101+i*100,dx=474,w=505,c=i===3?accent:i===2&&!shares?teal:sky;
+   const note=docNotes[id][shares?1:0]||docNotes[id][0];
+   const ay=cy+(i-1.5)*35,ax=197+Math.sqrt(118**2-(ay-cy)**2);
+   lines+=curve(ax,ay,dx-1,yy,c+'d9')+dot(ax,ay,5,c,'#10213a',2);
+   (bag.get(ev)||bag.set(ev,[]).get(ev)).push({yy,c});
+   const r=titleDoc(id);
+   parts+=node(id,box(dx,yy-42,w,84,c+'a8',i===3?(shares?'#0e383d':'#302d2b'):'#122e4b',13,1.8)+
+    paper(dx+27,yy-26,c)+label(dx+41,yy+29,id,16,c,680)+
+    label(dx+84,yy-5,r,24,white,715,'start')+label(dx+84,yy+24,note,20,c,590,'start'));
+ });
+ for(const [ev,rows] of bag){
+  const yy=rows.reduce((a,r)=>a+r.yy,0)/rows.length,c=rows[rows.length-1].c,att=by(ev).attributes;
+  for(const row of rows)lines+=curve(979,row.yy,1090,yy+(row.yy-yy)*.34,row.c+'ac');
+  parts+=node(ev,box(1090,yy-43,285,86,c+'80','#122a46',43)+label(1232,yy-5,eventName[ev],23.5,white,700)+label(1232,yy+23,att.종료일?dateStr(att.종료일):'2026.12.18  ·  신청 접수',18.5,c,570));
+ }
+ return lines+parts;
+}
+function workflow(mobile){
+ const steps=ofType('업무 단계');
+ let l='',p='';
+ if(!mobile)p=label(202,39,'수행 주체',20,grey)+label(669,39,'업무 단계',20,grey)+label(1192,39,'생성한 기록',20,grey);
+ steps.forEach((q,i)=>{
+  const k=q.id,a=out(k,'수행 주체')[0],made=out(k,'생성'),c=[sky,lilac,gold,teal][i],y=96+i*100;
+  if(mobile){
+   const top=15+132*i;
+   l+=i?line(40,top-16,40,top+18,sky):'';
+   p+=node(k,box(13,top,364,119,c,'#122c46',16)+label(30,top+29,'0'+(i+1)+'   '+by(a).name,17,c,660,'start')+label(30,top+61,q.name,21,white,700,'start')+label(30,top+94,'생성한 기록    '+made.join(' · '),16,grey,570,'start'));
+   return;
+  }
+  const when=q.attributes.처리일시.replaceAll('-','.');
+  p+=node(a,box(100,y-32,204,64,c+'99','#173351',34)+label(202,y+8,by(a).name,24,c,680));
+  l+=line(315,y,481,y,c+'bf',2.5)+path(`M315 ${y-6}l-10 6 10 6`,c,2.5);
+  if(i)l+=line(667,y-60,667,y-39,'#9fbedb',2.8)+path(`M660 ${y-46}l7 6 7-6`,'#9fbedb',2.4);
+  p+=node(k,box(481,y-38,374,76,c,'#102b46',12,2)+label(520,y+8,'0'+(i+1),22,c,750)+label(559,y-2,q.name,23,white,670,'start')+label(559,y+23,when,17,grey,540,'start'));
+  made.forEach((key,j)=>{
+   const y2=y+(j-(made.length-1)/2)*31;
+   let name=by(key).name.replace(' 회신 · 작성자',' 회신');
+   l+=curve(855,y,1025,y2,c+'bf');
+   p+=node(key,box(1025,y2-14.3,334,28.6,c+'50','#173650',6)+label(1035,y2+6,key,16,c,700,'start')+label(1098,y2+6,name,17.5,white,620,'start'));
+  });
+ });
+ return l+p;
+}
+
+function network(){
+ const positions=new Map(),palette={'기업':teal,'보증':teal,'사건':sky,'서류·기록':'#b4d5f9','이어받을 일':gold,'확인사항':'#ffaaa1','업무 단계':lilac,'주체':'#90dfad','근거 규정':'#cbd1e0'};
+ const add=(id,x,y,w,h,name,c=palette[by(id).type])=>positions.set(id,{x,y,w,h,name,c});
+ const co=ofType('기업')[0],ca=ofType('보증')[0];
+ add(co.id,99,223,146,57,co.name);add(ca.id,307,223,184,57,'보증 '+ca.name.slice(-6));
+ const events=ofType('사건'),xs=[203,464,644,827,1007,1264,116,354,601,921];
+ const brief=['신규보증','대출 실행','재무제표 접수','자금사용 점검','사업장 이전','2025년 기한연장','재무제표 접수','현장 확인','단기연체 해제','2026년 기한연장'];
+ events.forEach((e,i)=>{
+  const x=xs[i],y=i<6?113:346;
+  add(e.id,x,y,i===5||i===9?185:157,43,brief[i]);
+  const docs=input(e.id,'편철 사건').sort();
+  docs.forEach((id,j)=>{
+   const n=i===0?9:docs.length,row=Math.floor(j/n),cols=Math.min(n,docs.length-row*n);
+   add(id,x+((j%n)-(cols-1)/2)*(i===9?44:40),i<6?(i===0?25+41*row:46):420,36,36,id);
+  });
+ });
+ ofType('이어받을 일').forEach((q,i)=>add(q.id,529+218*i,185,193,43,q.name));
+ ofType('확인사항').forEach((q,i)=>add(q.id,498+165*i,266,151,38,q.name));
+ const short=['통지 발송','회신 수신','연장 신청','자동 수집'];
+ ofType('업무 단계').forEach((s,i)=>{
+  add(s.id,1191,184+66*i,133,42,short[i]);
+  const a=out(s.id,'수행 주체')[0];
+  add(a,1362,184+66*i,103,39,by(a).name);
+ });
+ ofType('근거 규정').forEach((r,i)=>add(r.id,1190+i*170,434,144,32,by(r.id).name+' 안내'));
+ let links='',fg='';
+ const hi=new Set(['task:59',...out('task:59','근거 서류')]);
+ for(const e of edges){
+   const a=positions.get(e.subject),b=positions.get(e.object),stress=hi.has(e.subject)&&hi.has(e.object);
+   const color=stress?gold:(e.relation==='사건'||e.relation==='편철 사건'?sky:a.c);
+   const off=Math.min(56,Math.abs(a.x-b.x)*.065);
+   let d=`M${a.x} ${a.y} Q${(a.x+b.x)/2} ${(a.y+b.y)/2+(a.y<b.y?off:-off)} ${b.x} ${b.y}`;
+   if(a.y===b.y||a.x===b.x)d=`M${a.x} ${a.y}L${b.x} ${b.y}`;
+   const markup=path(d,stress?color:color+(e.relation==='편철 사건'?'ac':'68'),stress?3:1.7,`class="edge" data-from="${e.subject}" data-to="${e.object}"`);
+   if(stress)fg+=markup;else links+=markup;
+ }
+ let body='';
+ for(const [id,o] of positions){
+  const {x,y,w,h,name}=o,t=by(id).type,doc=t==='서류·기록',main=t==='기업'||t==='보증',c=hi.has(id)?gold:o.c;
+  const fill=hi.has(id)?'#51391b':main?'#0d4349':t==='사건'?'#153d64':'#142a45';
+  const cut=doc?dot(x,y,17.6,fill,c,hi.has(id)?2.4:1.35,'surface'):box(x-w/2,y-h/2,w,h,c,fill,main?28:10,1.8);
+  body+=node(id,cut+label(x,y+(doc?4.3:6.1),name,doc?(name.length>3?11.8:13.7):main?20:t==='사건'||t==='이어받을 일'?18.2:16.8,doc?c:white,doc?700:645),'map-node');
+ }
+ return links+fg+body;
+}
+function draw(){
+ const phone=small.matches;const all=scene===3;
+ const info=[
+  ['같은 <em>1,000만 원</em>, 이미 갚은 돈일까요?','보증 해지 계획과 연결된 서류 4건에서 지난해 실적과 올해 신청을 구분합니다.'],
+  ['새로 발행한 <em>4,000주</em>, 누가 받았을까요?','증자 전후 주주명부를 대조하면 대표자의 보유 주식 수와 지분 변화를 확인할 수 있습니다.'],
+  ['신청서 한 장이 <em>어디에서 왔을까요?</em>','업무를 누가 수행했고, 그 과정에서 어떤 서류가 생겼는지 따라갑니다.'],
+  ['<em>서류 47건</em>이 사건 10개로 이어집니다.','주황색은 보증 해지 계획과 근거 서류 4건입니다. 항목을 선택하면 연결 관계와 등록 내역이 열립니다.']
+ ];
+ $('main').classList.toggle('all',all);
+ $('#question').innerHTML=info[scene][0];
+ $('#description').textContent=(phone?'누리봄테크 · ':'')+info[scene][1]+(phone&&all?' 좌우로 밀어 전체를 보세요.':'');
+ $('#totals').innerHTML=[['개체',nodes.length],['관계',edges.length],['서류',ofType('서류·기록').length]].map(([k,v])=>`<span>${k}<b>${v}</b></span>`).join('');
+ graph.setAttribute('viewBox',phone&&!all?'0 0 390 560':'0 0 1440 472');
+ graph.innerHTML=scene<2?focusGraph(scene===1,phone):scene===2?workflow(phone):network();
+ $('.stage').scrollLeft=0;
+ const sel=[
+  '<span>대출 상환 신청 <b>1,000만 원</b> × 보증비율 80%</span><span> = 보증 해지 예정 <strong>800만 원</strong></span>',
+  '<span>대표자 보유 <b>14,000주</b> ÷ 발행주식 24,000주</span><span> = 대표자 지분 <strong>58.3%</strong></span>',
+  '<span>고객이 서명한 <b>조건변경 신청서</b>를 시스템이 자료 수집에 사용합니다.</span><button data-id="D41">D41 연결 보기 ↗</button>',
+  [['기업·보증',teal],['사건',sky],['서류·기록','#b4d5f9'],['이어받을 일',gold],['확인사항','#ffaaa1'],['업무 단계',lilac],['주체','#90dfad'],['근거 규정','#cbd1e0']].map(([k,c])=>`<span class="swatch" style="--c:${c}">${k}</span>`).join('')
+ ];
+ $('#finding').innerHTML=sel[scene];
+ document.querySelectorAll('[data-scene]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.scene)===scene?'true':'false'));
+}
+function switchTo(i){
+ scene=(i+4)%4;
+ if(dialog.open)dialog.close();
+ draw();
+ try{history.replaceState(null,'','#'+tags[scene])}catch{}
+}
+function details(id,keep=true){
+ const n=by(id);if(!n)return;
+ if(!dialog.open){anchor=document.activeElement;active='';trail=[];}
+ if(keep&&active&&active!==id)trail.push(active);
+ active=id;
+ $('#kind').textContent=n.type+'   /   '+id;
+ $('#back').hidden=trail.length===0;
+ $('#detail-title').textContent=n.name;
+ const map={client:'고객',staff:'담당자',bank:'은행',system:'시스템',collect:'서류 수집',apply:'기한연장 신청'};
+ const attrs=Object.entries(n.attributes).filter(([k])=>!['처리키','근거키','구분','서류명','문서ID'].includes(k)).map(([k,v])=>{
+   const value=k==='사건'&&by('event:'+v)?by('event:'+v).name:map[v]||v;
+   return `<dt>${esc(k)}</dt><dd>${esc(value)}</dd>`;
+ }).join('');
+ $('#attributes').innerHTML=(facts[id]?'<p>'+esc(facts[id])+'</p>':'')+'<dl>'+attrs+'</dl>';
+ const related=edges.filter(e=>e.subject===id||e.object===id);
+ $('#count').textContent='연결된 관계 '+related.length+'건';
+ $('#links').innerHTML=related.map(e=>{
+  const dir=e.subject===id,other=dir?e.object:e.subject;
+  return `<button data-id="${esc(other)}"><small>${dir?'→':'←'} ${esc(e.relation)}</small><span>${esc(by(other).name)}</span> ›</button>`;
+ }).join('');
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;$('#exit').focus({preventScroll:true});
+}
+function hover(id){
+ if(scene!==3)return;
+ const near=new Set([id]);
+ graph.querySelectorAll('[data-from]').forEach(l=>{
+  const {from,to}=l.dataset,hit=from===id||to===id;
+  if(hit){near.add(from);near.add(to)}
+  l.classList.toggle('dim',!!id&&!hit);l.classList.toggle('lit',!!id&&hit);
+ });
+ graph.querySelectorAll('[data-id]').forEach(g=>g.classList.toggle('dim',!!id&&!near.has(g.dataset.id)));
+}
+graph.addEventListener('pointerover',e=>hover(e.target.closest('[data-id]')?.dataset.id));
+graph.addEventListener('pointerleave',()=>hover());
+graph.addEventListener('focusin',e=>hover(e.target.closest('[data-id]')?.dataset.id));
+graph.addEventListener('focusout',()=>hover());
+dialog.addEventListener('close',()=>{if(anchor?.isConnected)anchor.focus({preventScroll:true});hover()});
+$('#back').onclick=()=>details(trail.pop(),false);
+$('#exit').onclick=()=>dialog.close();
+$('#modes').innerHTML=names.map((w,i)=>`<button data-scene="${i}"><i>0${i+1}</i>${w}</button>`).join('');
+document.addEventListener('click',e=>{
+ if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left){dialog.close();return}
+ const chosen=e.target.closest('[data-scene]');if(chosen)return switchTo(Number(chosen.dataset.scene));
+ const obj=e.target.closest('[data-id]');if(obj)details(obj.dataset.id);
+});
+$('#next').onclick=()=>switchTo(scene+1);$('#prev').onclick=()=>switchTo(scene-1);
+$('#save').onclick=()=>{
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+ a.href=url;a.download='01_유동포동_지식그래프.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+async function full(){
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(document.documentElement.webkitRequestFullscreen)document.documentElement.webkitRequestFullscreen();
+ }catch{$('#full span').textContent='F11 전체 화면'}
+}
+if(!document.documentElement.requestFullscreen&&!document.documentElement.webkitRequestFullscreen)$('#full').style.display='none';
+$('#full').onclick=full;
+document.addEventListener('fullscreenchange',()=>{$('#full span').textContent=document.fullscreenElement?'전체 화면 종료':'전체 화면'});
+document.addEventListener('keydown',e=>{
+ if(dialog.open||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(['Enter',' '].includes(e.key)&&e.target.matches('g[data-id]')){e.preventDefault();details(e.target.dataset.id);return}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();switchTo(scene+(e.key==='ArrowRight'?1:-1));return}
+ if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();switchTo(scene+1)}
+ if(e.key.toLowerCase()==='f')full();
+ if(/^[1-4]$/.test(e.key))switchTo(Number(e.key)-1);
+});
+addEventListener('hashchange',()=>{scene=Math.max(0,tags.indexOf(location.hash.slice(1)));draw()});
+small.addEventListener('change',draw);
+scene=Math.max(0,tags.indexOf(location.hash.slice(1)));draw();
+})();</script>
+</body>
+</html>
